@@ -28,4 +28,5 @@
 5. **Application Layer**  
   - The content of said application you're trying to access.  
 >EX of ALL LAYERS: The physical layer is the delivery truck and the roads. The data link layer is how the delivery trucks get from one intersection to the next over and over. The network layer identifies which roads need to be taken to get from address A to address B. The transport layer ensures that delivery driver knows how to knock on your door to tell you your package has arrived. And the application layer is the contents of the package itself.  
+
 >**NOTE**: The most well known other model is OSI model. The primary difference is that the OSI has 7 layers due to them breaking the application layer into 3 layers. 
