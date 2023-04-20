@@ -85,3 +85,73 @@
     - Receiving the data  
 >OVERALL: A server is anything that can provide data to a client, but we also use the words to refer to the primary purpose of various nodes on our network.  
 
+# The Physical Layer  
+The physical layer consists of devices and means of transmitting bits across computer networks.  
+- **Bit**
+  - The smallest representation of data that a computer can understand. One or Zero.  
+    - All forms of the physical layers are sending ones and zeros across many different networks. 
+      - A standard copper network cable, once connected to devices on both ends, will carry a constant electrical charge. The ones and zeros are sent through the network cables and the process is called modulation. 
+        - **Modulation**  
+          - A way of varying the voltage of this charge moving across the cables.  
+            - When used for computer networks, this modulation is known as line coding.  
+              - **Line Coding**  
+                - Allows the devices on either end of a link to understand that the charge is a Zero or One.  
+
+## Twisted Pair Cabling and Duplexing  
+- **Twisted Pair Cable**
+  - The most common type of cabling used for connecting computing devices.  
+    - It features pairs of copper wires that are twisted together. 
+      - It's twisted so it can protect against electromagnetic interference and cross-talk from other pairs. 
+        - **Cat Six** 
+          - Has eight wires consisting of four twisted pairs inside a single jacket.  
+  - These cables allow for duplex communication. 
+- **Duplex Communication**  
+  - The concept that information can flow in both directions across the cable.  
+    - It uses one or two pairs for communication in one direction and then the other or one or two pairs for communicating in the other direction.  
+- **Full Duplex**  
+  - Devices on either side of a networking link can both communicate with each other at the exact same time.  
+- **Half Duplex**  
+  - Even though communication is possible in each direction, only one device can be communicating at a time.  
+- **Simplex Communication**  
+  - The concept that information can flow unidirectionally.  
+
+### UTP, STP, and FTP Ethernet Cables  
+**Unshielded twisted pair (UTP)**  
+- The most common and least expensive type of Ethernet cable found in business and home networks. UTP cables offer very basic protection against EMI, RFI, and crosstalk interference.  
+
+**Shielded twisted pair (STP)**  
+- Used in environments where electromagnetic interference (EMI), radio frequency interference (RFI), and crosstalk with nearby cables have been identified as a problem for network communications. STP cables uses braided aluminum and/or copper shielding to encase the four twisted pairs underneath the outer jacket.  
+
+**Foiled twisted pair (FTP)**  
+- Also used in environments where EMI, RFI, and crosstalk are a problem. An FTP cable uses a thin foil shield that wraps around the bundle of twisted pair wires underneath the outer jacket.  
+
+### Straight-through cable AKA Patch Cables  
+ 
+- A primary type of Ethernet cable used in computer networks. Straight-through cables normally connect computers and routers to hubs and Ethernet switches. Can be identified comparing both ends of the cable to one another. They look the same.  
+  - Straight-through cable key:  
+    - Computers and routers use:  
+      - Pins 1 and 2 - Orange wires for sending data  
+      - Pins 3 and 6 - Green wires for receiving data  
+    - Hubs and switches use: 
+      - Pins 1 and 2 - Green wires for sending data
+      - Pins 3 and 6 - Orange wires for receiving data. 
+
+### Crossover Cables  
+- Crossover cables are used to connect two computing devices directly to one another. 
+  - >EX: An IT Support specialist connects an IT administrator laptop directly to an Enterprise machine (server, switch, router, hub, etc.) and is used to update, repair, and perform other administrative tasks on the machine.  
+  - A crossover cable can also connect two switches, two hubs, a switch to a hub, two routers, two PCs, or a router to a PC.  
+  - They are identified by comparing both ends of the cable to one another. Crossover cable ends will have different patterns in the color order of the twisted pairs. 
+    - Crossover Cable Key:
+      - Endpoint 1 of the Ethernet Cable:
+        - Pins 1 and 2 - Green wires for sending data
+        - Pins 3 and 6 - Orange wires for receiving data  
+      - Endpoint 2 of the Ethernet Cable:  
+        - Pins 1 and 2 - Orange wires for sending data  
+        - Pins 3 and 6 - Green wires for receiving data  
+
+## Network Ports and Patch Panels  
+Twisted pair network cables are terminated with a plug that takes the individual internal wires and exposes them. The most common plug is known as an RJ 45 or register Jack 45.  
+  - Ethernet looking type of cable.  
+  - The RJ 45 port mostly have two small LEDs.  
+    - The link light will be lit when a cable is properly connected to two devices that are powered on. 
+    - The activity light will flash when data is actively transmitted across the cable.  
