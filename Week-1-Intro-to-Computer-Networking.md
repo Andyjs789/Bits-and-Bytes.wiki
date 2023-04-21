@@ -155,3 +155,57 @@ Twisted pair network cables are terminated with a plug that takes the individual
   - The RJ 45 port mostly have two small LEDs.  
     - The link light will be lit when a cable is properly connected to two devices that are powered on. 
     - The activity light will flash when data is actively transmitted across the cable.  
+
+# The Data Link Layer  
+The data link layer abstracts away the need for any other layers to care about the physical layer and what hardware is in use.  
+> EX: Your web browser doesn't need to know if it's running on a device connected via twisted pair or wireless, it just needs the underlying layers to send and receive data for it.  
+- **Ethernet**  
+  - The protocol that is most widely used to send data across individual links is known as ethernet.  
+- **Collision Domain**  
+  - A network segment where only one device can speak at a time. This is because in a collision domain, all data is sent to all the nodes connected to it. If two computers were to send data across the wire at the same time, this would result in literal collisions of the electrical current representing our ones and zeros, leaving the end result unintelligible.  
+    - Ethernet solved this problem by using a technique known as carrier sense multiple access with collision detection. 
+      - **Carrier sense multiple access with collision detection (CSMA CD)**  
+        - Used to determine when the communications channels are clear and when the device is free to transmit data. If there is no data currently being transmitted on the network, a node will feel free to send data. If it turns out that two more computers end up trying to send data at the same time, the computers detect this collision and stops sending data.  
+          - Creates random intervals of time for the computers trying to send data at the same time.  
+When a network segment is a collision domain, it means that all devices on the segment receive all communication across the entire segment. This means we need a way to identify which node the transmission was actually for. 
+- **Media Access Control Address (MAC)**  
+  - A globally unique identifier attached to an individual network interface.  
+    - A 48-bit number normally represented by six grouping of two hexadecimal numbers. (16 digits)
+      - **Hexadecimal**  
+        - Represented by 16 digits. Hexadecimal numbers use A,B,C,D,E,F to represent 10,11,12,13,14 and 15. 
+        - **Octet**  
+          - Any number that can be represented by 8-bits. 
+![Octet](https://user-images.githubusercontent.com/123623728/233517990-d9d35f64-99c8-42e4-8c18-b3911a241195.png)  
+  - A MAC address is split into two sections:
+    - **Organizationally Unique Identifier (OUI)**  
+      - The first 3 octets of a MAC address are known as the organizationally unique identifier or OUI. 
+        - These are assigned to individual hardware manufacturers by the IEEE or the Institute of Electrical and Electronics Engineers.  
+          - You can always identify the manufacturer of a network interface by its MAC address.  
+    - The last 3 octets of a MAC address can be assigned in any way that the manufacturer would like, with the condition that they only assign each possible address once to keep all MAC addresses globally unique. 
+
+>Ethernet uses MAC addresses to ensure that the data it sends has both an address for the machine that sent the transmission, as well as the one the transmission was intended for.  
+
+### Unicast, Multicast, and Broadcast  
+- **Unicast**  
+  - A transmission that is always meant for just one receiving address.  
+    - If the least significant bit in the first octet of a destination address is set to zero, it means that the ethernet frame is intended for only the destination address.  
+      - This means that the information would be sent to all devices on the collision domain, but the only one that receives it is the one that it is intended to.  
+- **Multicast**  
+  - If the least significant bit in the first octet of a destination address is set to 1.  
+    - It is sent to all devices, but will be accepted or discarded by each device depending on criteria aside form their own hardware MAC address.  
+- **Broadcast**  
+  - IT is sent to every single device on a LAN. 
+    - The ethernet broadcast address is all F's.
+    - Ethernet broadcast is used so that the devices can learn more about each other.  
+
+### Dissecting an Ethernet Frame  
+- **Data Packet**  
+  - An all-encompassing term that represents any single set of binary data being sent across a network link.  
+    - Data packet isn't tied to any specific layer or technology, it represents a concept, one set of data being sent from point A to point B. Data packets at the ethernet level are known as Ethernet Frames. 
+      - **Ethernet Frames**  
+        - A highly structured collection of information presented in a specific order.  
+          - All sections of the structure is mandatory and most of them are a fixed size. 
+![image](https://user-images.githubusercontent.com/123623728/233526168-92530379-fadf-4025-8613-a169473ddcf1.png)
+
+          - 1. **Preamble**  
+            - 8 bytes (64 bits) and can itself be split into two sections. 
