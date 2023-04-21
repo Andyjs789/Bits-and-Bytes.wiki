@@ -207,5 +207,35 @@ When a network segment is a collision domain, it means that all devices on the s
           - All sections of the structure is mandatory and most of them are a fixed size. 
 ![image](https://user-images.githubusercontent.com/123623728/233526168-92530379-fadf-4025-8613-a169473ddcf1.png)
 
-          - 1. **Preamble**  
+          - 1) **Preamble**  
             - 8 bytes (64 bits) and can itself be split into two sections. 
+              - The first 7 bytes are a series of alternating ones and zeros. These act partially as a buffer between frames and can also be used by the network interfaces to synchronize internal clocks they use to regulate the speed at which they send data. 
+              - The last byte in the preamble is known as the **Start Frame Delimiter (SFD)**  
+                - Signals to a receiving device that the preamble is over and that the actual frame contents will now follow.  
+          - 2) **MAC address**  
+            - The hardware address of the intended person
+          - 3) **Source MAC address**  
+            - Where the frame originated from.  
+          - 4) **Ether-type field**  
+            - 16 bits long and used to describe the protocol for the contents of the frame. 
+          - 4)**? VLAN Header**  
+            - You can also find a VLAN Header instead of the Ether-type field. 
+            - It indicates that the frame itself is a VLAN Frame. If a VLAN header is present, the Ether-type field follows it.  
+              - **Virtual LAN Frame VLAN**  
+                - A technique that lets you have multiple logical LANs operating on the same physical equipment.  
+                - Any frame with a VLAN tag will only be delivered out of a switch interface configured to relay that specific tag. This way, you can have a single physical network that operates like it's multiple LANs.  
+                  - >EX: You might see a company's IP phones operating on one view LAN while all desktops operate on another.  
+          - 5) **Data payload**  
+            - The actual data being transported, which is everything that isn't a header.  
+            - The payload can be anywhere from 46-1500 bytes long. This contains all of the data from higher layers, such as the IP, transports, and application layers that are being transmitted.  
+          - 6) **Frame Check Sequence**  
+            - A 4-byte (32-bit) number that represents a checksum value for the entire frame.  
+              - Checksum: is the value that represents how many bytes/bits are being transmitted.  
+                - This checksum value is calculated by performing what's known as a cyclical redundancy check against the frame.  
+                  - **Cyclical Redundancy Check (CRC)**  
+                    - An important concept for data integrity, and is used all over computing, not just network transmissions. 
+                    -  It is a mathematical transformation that uses polynomial division to create a number that represents a larger set of data. Anytime CRC is performed against a set of data, you should end up with the same checksum number. Making sure it's not corrupt data.  
+
+When a device gets ready to send an Ethernet frame, it collects all the information listed above with the MAC address, data payload, etc.. and it performs a CRC against that data. It will result with a checksum number as the frame check sequence.
+The data is sent through and the receiving side will perform a CRC against that data to make sure the checksum matches the checksum in the frame check sequence field. If it's not the same, the data will be thrown out. 
+Ethernet itself only reports on data integrity, not data recovery.  
