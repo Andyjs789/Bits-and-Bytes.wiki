@@ -23,5 +23,9 @@ Just like all the data packets at the ethernet layer have a specific name. Ether
   - Two primary sections of an IP datagram:
     - **Header**  
 ![main-qimg-764ea9780380d205ecc58ec8f96760c1](https://user-images.githubusercontent.com/123623728/234742397-daf6801a-1a48-4f02-aca1-624dcbad25d6.png)
-
-    - **Payload**  
+    - 0-4 The first field is four bits and indicates what version of Internet Protocol (IP) is being used.  
+    - 4-8 The next four bit field declares how long the entire header is. This is almost always 20 bytes in length, when dealing with IPv4. 
+    - 8-16 **Service type field** 
+      - These 8 bits can be used to specify details about quality of service (QoS) technologies. 
+        - There are services that allow routers to make decisions about which IP datagram maybe more important than others and that's why QoS is important. 
+    - 
