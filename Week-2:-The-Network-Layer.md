@@ -28,4 +28,81 @@ Just like all the data packets at the ethernet layer have a specific name. Ether
     - 8-16 **Service type field** 
       - These 8 bits can be used to specify details about quality of service (QoS) technologies. 
         - There are services that allow routers to make decisions about which IP datagram maybe more important than others and that's why QoS is important. 
-    - 
+    - 16-31 **Total Length**  
+      - Used to Indicate the total length of the IP datagram it's attached to.  
+    - 0-16 ** Identification**  
+      - Used to group messages together and indicates the size of an individual datagram.  
+      - The maximum size of a single datagram is the largest number you can represent with 16 bits, 65,535. 
+        - If it's larger, the IP layer needs to split this data into individual packets. 
+          - When this happens, the identification field is used so that the receiving end understands that every packet with the same value in that field is part of the same transmission.  
+    - 16-19 **Flags**  
+      - Used to indicate if a datagram is allowed to be fragmented or to indicate that the datagram has already been fragmented.    
+        - **Fragmentation**  
+          - The process of taking a single IP datagram and splitting it up into several smaller datagrams.  
+        - Most networks operate wit the similar settings in terms of what size and IP datagram is allowed to be, but sometimes when crossing from one network that allows a larger size data gram to one that only allows a smaller amount, it needs to be fragmented. 
+    - 19-31 **Fragmentation Offset**  
+      - Contains values used by the receiving end to take all the parts of a fragmented packet and puts them back together in the correct order. It makes sure that if the data is fragmented that they all get back together in order. 
+    - 0-8 **Time to Live (TTL)**  
+      - This field indicates how many router hops a datagram can traverse before it's thrown away. 
+        - Every time a datagram reaches a new router, the value of the TTL reduces by one. When it hits zero it is thrown away. 
+        - The purpose of this field is to make sure that there's no miss configuration in routing that causes an endless loop. 
+          - >EX: The datagram goes to router A and then B, but then thinks it's next destination is A then it keeps going in that loop. With the TTL, the endless loop is not possible.  
+    - 8-16 **Protocol**  
+      - Contains data about what transports layer protocol is being used. 
+        -  The most common transport layer protocols are TCP and UDP. 
+    - 16-31 **Header Checksum**  
+      - It checks some of the content of the entire IP datagram header. It functions very much like the ethernet checksum field. 
+        - Since the TTL field has to be re computed at every router, the check some field necessarily changes too. 
+    - 0-31 **Source IP Address**  Self explanatory 
+    - 0-31 **Destination IP Address**  Self explanatory  
+    - 0-20 **Options**  
+      - This is an optional field and is used to set specific characteristics for data grams primarily used for testing purposes. The option field is both optional and variable in length. 
+    - 20-31 **Padding**  
+      - Always follows after the option field; it is just a series of zeroes used to ensure the header is the correct total size because the option field could change the variable in length.  
+Within the Ethernet frame breakdown, there is a section called the data payload section. This is exactly what the IP datagram is and this process is known as **encapsulation**. 
+  - The entire contents of an IP datagram are encapsulation as the payload of an ethernet frame. 
+    - The IP datagram also has a *payload*
+      - The contents of this payload is the entirety of a TCP or UDP packet.  
+
+# IPv4 Address Classes  
+  - IP addresses can be split into two sections:
+    - Network ID and Host ID
+      - >EX IP Address: 9.100.100.100 The first octet (9) is the Network ID and the rest is the Host ID. 
+  - Address Class system 
+    - A way of defining how the global IPO address space is split up. 
+    - There are 3 classes and each represents a network of vastly different size. 
+      - **Class A**   
+        - The first octet is the Network ID and the rest is the Host ID
+        - Size: 2^24th or almost 17 million individual addresses. 
+        - Left-most bit: 0XXX
+      - **Class B**  
+        - The first TWO octets are the Network ID and the remaining two are the Host ID
+          - Size: 2^16th 
+          - Left-most bit: 10XX 
+      - **Class C**  
+        - The first THREE octets are the Network ID and the remaining one is the Host ID.  
+          - Size: 2^8th
+        - Left-most bit: 110X
+Remember each octet in an IP address is eight bits, which means each octet can take a value between zero and 255. 
+  - If the first bit has to be a Zero, as it is with the **A class**, the possible values for the first octet are 0-127. (EX: 127.255.255.255)
+  - The first bit for **B Class** would be values from 128 through 191.
+  - The first bit for **C Class** would be values from 192 through 223. 
+There are two more classes, but these classes are not as important to everyone. 
+  - **Class D**  
+    - This is used for multicasting which is how a single IP datagram can be sent to an entire network at once. 
+    - Left-most bit: 1110 
+    - The first bit for D Class would be values from 224-239  
+  - **Class E**  
+    - The remaining 240-255 and is used mainly for testing purposes.  
+
+# Address Resolution Protocol (ARP)  
+- **ARP** 
+  - A protocol used to discover the hardware address of a node with a certain IP address. 
+    - Once an IP datagram is fully formed, it needs to be encapsulated inside an Ethernet frame. This means that the transmitting device needs a destination MAC address to complete the Ethernet frame header. Almost all network connected devices will retain a local ARP table. 
+      - **ARP Table** 
+        - A list of IP addresses and the MAC addresses associated with them. 
+          - >EX: Let's say we want to send some data to the IP address 10.20.30.40. It might be the case that this destination doesn't have an entry in the ARP table. 
+When this happens, the node that wants to send data sends a **broadcast ARP** message to the MAC Broadcast address, which is all Fs. These kinds of broadcast ARP messages are delivered to all computers on the local network. When the network interface that's been assigned an IP of 10.20.30.40 receives this ARP broadcast, it sends back what's known as an **ARP response**. This response message will contain the MAC address for the network interface in question.  
+        - ARP table entries expire after a short amount of time to ensure changes in the network are accounted for. 
+    
+    
