@@ -116,7 +116,7 @@ When this happens, the node that wants to send data sends a **broadcast ARP** me
 
 ## Subnet Masks  
   - **Subnet ID**  
-    - >EX Network ID: 1.0.1.10; Network ID: 10.0 and Host ID: 10 and Subnet ID: 1  
+    - >EX Network ID: 10.0.1.10; Network ID: 10.0 and Host ID: 10 and Subnet ID: 1  
   - **Subnet Mask**  
     - A subnet mask is a 32-bit number created by setting host bits to all 0s and setting network bits to all 1s.   
     - Subnet mask has two sections
@@ -134,9 +134,33 @@ When this happens, the node that wants to send data sends a **broadcast ARP** me
             - >EX Subnet mask of 255.255.255.224 would be 11111111.11111111.11111111.11100000, This would translate to 27 ones and five zeros. If the IP address is 9.100.100.100 with that same subnet mask, the short hand way of writing it would be 9.100.100.100/27.  
 
 ## Basic Binary Math  
+- Binary is base 2 
+- Decimals are base 10
 - Counting in Binary: 
-  - 0 = 1
-    sdf
-    dsf
-    sdf
-dsf 
+  - 1 = 1, 2 = 1 0, 3 = 1 1, 4 = 1 0 0, 5 = 1 0 1, 6 = 1 1 0, 7 = 1 1 1 
+- A small trick to figure out how many decimal numbers can be represented by a certain number of bits is by using the bits as an exponent in the binary base 2. 
+  - >EX: 8bit = 2^8 = 256, 4bit = 2^4 = 16, 16bit = 2^16 = 65,536 
+- Addition in binary and decimals is known as an operator. 
+  - Two of the most important operators are **OR** and **AND**  
+    - In computer logic, a 1 is true and 0 is false. 
+      - The way the **OR** operator works is you look at each digit and if either of them is true, the result is true. 
+        - >EX: X OR Y = Z. If either X or Y is true, then Z is true; otherwise it's false. 
+          - >EX: 1 OR 0 = 1, but 0 OR 0 = 0
+            - If it's 1 OR 0 then it's 1 because if it's either of them it's "true" which is defined by "1."  
+      - The way the **AND** operator works is it returns true if both values are true.  
+        - >EX: 1 AND 1 = 1, but 1 AND 0 = 0 because they have to both be true in order for the totality to be true. 
+A Subnet mask is a way for a computer to use **AND** operators to determine if an IP address exists on the same network. 
+
+## Classless inter-domain routing (CIDR)  
+- Class A = 8bit which can host over 16 million 
+- Class B = 16bit which can host 65,534 
+- Class C = 24bit which can host 254 
+CIDR comes into play because when a business needs more than class C but doesn't need the amount class B provides. 
+- It expands on the concept of subnetting by using subnet masks to demarcate networks. 
+  - **Demarcate** 
+    - To set something off 
+  - **Demarcation point**  
+    - To describe where one network or system ends and another begins. 
+- We rely on a network ID, subnet ID, and host ID to deliver an IP datagram to the correct location. With CIDR, the network ID and subnet ID are combined into one. 
+  - CIDR abandons the concept of address classes entirely, allowing an address to be defined by only two individual IDs. 
+    - >EX: 9.100.100.100 with a net mask of 255.255.255.0. (9.100.100.100/24) Therefore, we no longer care about the address class of this IP, all we need is what the network mas tells us to determine the network ID. 9.100.100. The HOST ID remains the same. CIDR allows for networks themselves to be differing sizes. 
