@@ -119,5 +119,7 @@ When this happens, the node that wants to send data sends a **broadcast ARP** me
     - >EX Network ID: 1.0.1.10; Network ID: 10.0 and Host ID: 10 and Subnet ID: 1  
   - **Subnet Mask**  
     - Calculated via what's known as a subnet mask, which also are 32-bt numbers that normally written out as four octets in decimal. 
-      - >EX: dsjkfalkashf 
-        - jdksalgfkasjga  
+      - EX: IP Address 9.100.100.100
+        - IP Address in Binary: 9 = 0000 1001 
+        -                     100 = 0110 0100 
+          - The number 9 in binary is 1001, but it needs 8 bits, so the 0's in front take care of that. 
