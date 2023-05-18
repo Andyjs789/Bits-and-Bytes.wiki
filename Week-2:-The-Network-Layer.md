@@ -118,7 +118,25 @@ When this happens, the node that wants to send data sends a **broadcast ARP** me
   - **Subnet ID**  
     - >EX Network ID: 1.0.1.10; Network ID: 10.0 and Host ID: 10 and Subnet ID: 1  
   - **Subnet Mask**  
-    - Calculated via what's known as a subnet mask, which also are 32-bt numbers that normally written out as four octets in decimal. 
-      - EX: IP Address 9.100.100.100
-        - IP Address in Binary: 9 = 0000 1001,  100 = 0110 0100 
-          - The number 9 in binary is 1001, but it needs 8 bits, so the 0's in front take care of that. 
+    - A subnet mask is a 32-bit number created by setting host bits to all 0s and setting network bits to all 1s.   
+    - Subnet mask has two sections
+      - The beginning part, which is the mask itself, is a string of ones. Just zeros come after this. 
+      - The subnet mask, which is the part of the number with all the ones, tells us what we can ignore when computing a host ID.  The part with all the zeros tells us what to keep. 
+        - EX: IP Address 9.100.100.100
+          - IP Address in Binary: 9 = 0000 1001,  100 = 0110 0100 
+            - The number 9 in binary is 1001, but it needs 8 bits, so the 0's in front take care of that. 
+          - Subnet Mask in Binary: 1111 1111. 1111 1111. 1111 1111. 0000 0000 
+            - The 0's are the ones we keep because it is the host ID. 
+            - All the 1's are to tell the router what part of an IP Address is the subnet ID. 
+      - The size of a subnet is entirely defined by it's subnet mask. 
+        - A single eight-bit number can represent 256 different numbers (0-255)
+          - But for a subnet normally the numbers 0 and 255 aren't used for a host, so technically the numbers will be 1-254, but the space for host ID's is still 256 because there is still a chance the numbers can be between 0-255. 
+            - >EX Subnet mask of 255.255.255.224 would be 11111111.11111111.11111111.11100000, This would translate to 27 ones and five zeros. If the IP address is 9.100.100.100 with that same subnet mask, the short hand way of writing it would be 9.100.100.100/27.  
+
+## Basic Binary Math  
+- Counting in Binary: 
+  - 0 = 1
+    sdf
+    dsf
+    sdf
+dsf 
