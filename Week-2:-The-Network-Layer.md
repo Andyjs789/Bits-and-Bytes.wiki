@@ -105,4 +105,19 @@ There are two more classes, but these classes are not as important to everyone.
 When this happens, the node that wants to send data sends a **broadcast ARP** message to the MAC Broadcast address, which is all Fs. These kinds of broadcast ARP messages are delivered to all computers on the local network. When the network interface that's been assigned an IP of 10.20.30.40 receives this ARP broadcast, it sends back what's known as an **ARP response**. This response message will contain the MAC address for the network interface in question.  
         - ARP table entries expire after a short amount of time to ensure changes in the network are accounted for. 
     
-    
+# Subnetting  
+- **Subnetting**
+  - Splitting up a large network into many individual smaller subnetworks or subnets.  
+- **Gateway router**  
+  - Specifically serves as the entry and exit path to a certain network. 
+    - Once the packet gets to the gateway router, that router is now responsible for getting that data to the proper system by looking at the host ID. 
+      - Each individual subnets will have their own gateway router's serving as the enter and exit point for each subnet. 
+    - Contrast to core internet routers, which might only speak to other core routers.  
+
+## Subnet Masks  
+  - **Subnet ID**  
+    - >EX Network ID: 1.0.1.10; Network ID: 10.0 and Host ID: 10 and Subnet ID: 1  
+  - **Subnet Mask**  
+    - Calculated via what's known as a subnet mask, which also are 32-bt numbers that normally written out as four octets in decimal. 
+      - >EX: dsjkfalkashf 
+        - jdksalgfkasjga  
