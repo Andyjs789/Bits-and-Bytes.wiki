@@ -164,3 +164,18 @@ CIDR comes into play because when a business needs more than class C but doesn't
 - We rely on a network ID, subnet ID, and host ID to deliver an IP datagram to the correct location. With CIDR, the network ID and subnet ID are combined into one. 
   - CIDR abandons the concept of address classes entirely, allowing an address to be defined by only two individual IDs. 
     - >EX: 9.100.100.100 with a net mask of 255.255.255.0. (9.100.100.100/24) Therefore, we no longer care about the address class of this IP, all we need is what the network mas tells us to determine the network ID. 9.100.100. The HOST ID remains the same. CIDR allows for networks themselves to be differing sizes. 
+
+# Routing  
+- **Router**
+  - A network device that forwards traffic depending on the destination address of that traffic. 
+  - Basic routing steps  
+    - A router receives a packet of data on one of its interfaces.
+    - The router examines the destination IP of this packet
+    - The router then looks up the destination network of this IP in its routing table
+    - The router forwards that out through the interface that's closest to the remote network as determined by additional info within the routing table.  
+Routers inspect the destination IP, look at their routing table to determine which path is the quickest and forwards that packet along the path.  
+
+## Routing Tables  
+The most basic routing tables have four columns. 
+1. Destination Network
+  - yutud  
