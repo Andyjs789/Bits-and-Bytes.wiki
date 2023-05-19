@@ -177,5 +177,51 @@ Routers inspect the destination IP, look at their routing table to determine whi
 
 ## Routing Tables  
 The most basic routing tables have four columns. 
-1. Destination Network
-  - yutud  
+- **Destination Network** 
+  - This column would contain a row for each network that the router knows about. 
+    - The IP address and subnet mask you want to create a route for
+    - The router has a definition for a network and therefore knows what IP addresses might live on that network. 
+- **Next Hop**  
+  - The IP address of the next router that should receive data intended for the destination networking question or this could just state the network is directly connected and that there aren't any additional hops needed. 
+- **Total Hops**  
+  - There will be a lot of different paths to go from point A to point B and routers always try to take the shortest path. 
+    - Lots of variables like traffic congestions, new routers, links going down can happen. 
+  - The total amount of hops the data can go through before being discarded. 
+- **Interface**  
+  - The router has to know which of its interfaces it should forward traffic, matching the destination network.
+  - Routers typically use Ethernet interfaces to connect to other devices on the same network, such as eth0 or eth1, and serial interfaces to connect to outside wide area networks WANs. The routing table lists the inbound network interface, also known as the outgoing interface, that the device should use when forwarding the packet to the next hop. 
+
+## Interior Gateway Protocols  
+- **Routing Protocols**  
+  - Special protocols that routers use to speak to each other in order to share what information they might have. 
+    - Essentially helps a router on one side of the planet get to the other following the best path from the information gathered. 
+  - Routing protocols fall into two categories:
+    - **Interior gateway protocols** 
+      - Used by routers to share information within a single autonomous system. 
+        - The routers use this protocol to exchange information about IP routes
+      - Split into two categories: 
+        - **Link state routing protocols** 
+          - Each router advertises the state of the link of each of its interfaces. They share every detail with every other router that's on the autonomous system. They then use that mass amount of data to create a more complicated algorithm to find the fastest way to the destination. 
+        - **Distance-vector protocols** 
+          - An older standard that takes its routing table and sends it to every neighboring router which is every router directly connected to it. The routing table is also known as a list which is also known as a *vector*, hence the name. 
+            - >EX: Router A wants to go to Network X. It will take 4 hops, but Router B is only two hops away and Router A sees that. Even with the extra hop, Router A knows that if it takes the route with Router B, it will be shorter by one hop. 
+    - **Exterior gateway protocols** 
+      - Are used for the exchange of information between independent autonomous systems. 
+      - It is used to find network path information between different networks. It is commonly used in the internet to exchange routing table information between two neighbor gateway hosts (each with its own router) in a network of autonomous systems.  
+
+## Exterior Gateways, Autonomous systems, and the IANA  
+Routers use exterior gateway protocols when they need to share information across different organizations (other autonomous  systems). 
+At the highest levels, core internet routers need to know about autonomous systems in order to properly forward traffic. Since autonomous systems are known and defined collections of networks, getting data to the edge router of an autonomous system is the number one goal of core internet routers. 
+  - **Edge routers**  
+    - Edge routers are located at the boundaries of a network and distribute packets across multiple networks, keeping communication flowing between several networks. Whereas, the core router operates on the same network and transfers large amounts of data at top speed.
+- **Internet Assigned Numbers Authority (IANA)**  
+  - An administrative function of the Internet that keeps track of IP addresses, domain names, Autonomous system number (ASN),  and protocol parameter identifiers that are used by Internet standards. 
+    - **ASN** 
+      - Numbers assigned to individual autonomous systems. 
+        - They are a 32bit number but they go by a single decimal number. 
+          - >EX: IP: 9.100.100.100 opposed to AS19604 
+
+## Non-Routable Address Space  
+The primary three ranges of non-routable address space are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. These ranges are free for anyone to use for their internal networks. It should be called out that interior gateway protocols will route these address spaces so they're are appropriate for use within an autonomous system, but exterior gateway protocols will not. 
+
+
