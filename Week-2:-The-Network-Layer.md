@@ -224,4 +224,10 @@ At the highest levels, core internet routers need to know about autonomous syste
 ## Non-Routable Address Space  
 The primary three ranges of non-routable address space are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. These ranges are free for anyone to use for their internal networks. It should be called out that interior gateway protocols will route these address spaces so they're are appropriate for use within an autonomous system, but exterior gateway protocols will not. 
 
-
+# The Transport Layer  
+The transport layer has the ability to multiplex and demultiplex, which sets this layer apart from all the others. 
+- **Multiplex**  
+  - A method used by networks to consolidate multiple signals -- digital or analog -- into a single composite signal that is transported over a common medium, such as a fiber optic cable or radio wave.
+- **Demultiplexing** 
+  - A process reconverting a signal containing multiple analog or digital signal streams back into the original separate and unrelated signals.  
+![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/4837c077-6b7e-4a33-8f22-d950a0301ef6)  
