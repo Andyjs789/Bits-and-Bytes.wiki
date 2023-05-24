@@ -231,3 +231,57 @@ The transport layer has the ability to multiplex and demultiplex, which sets thi
 - **Demultiplexing** 
   - A process reconverting a signal containing multiple analog or digital signal streams back into the original separate and unrelated signals.  
 ![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/4837c077-6b7e-4a33-8f22-d950a0301ef6)  
+
+This is all done by ports. 
+- **Port** 
+  - A 16-bit number that's used to direct traffic to specific services running on a networked computer. 
+    - Server and Clients. 
+      - Server is waiting to be asked for data and a Client is a program that is requesting this data.  
+- **NOTE**
+  - The traditional ports for http or undecrypted web traffic is ports 80. 
+    - Ports are denoted with a colon after the IP address. 
+      - >EX: 10.1.1.100:80
+        - This is known as a **Socket address or Socket Number**  
+
+## Dissection of a TCP Segment  
+TCP is a protocol that is super reliant on acknowledgments. 
+- Just like how an Ethernet frame encapsulates an IP datagram, an IPO datagram encapsulates a TCP segment. 
+  - The Ethernet frame has a payload section which is just the IP datagram.
+    - The IP datagram has a payload section which is the TCP segment.  
+- **TCP Segment**
+  - Made up of a TCP header and a data section. 
+    - The data section is just another payload section where the application layer places its data. 
+    - The TCP header is split into lots of fields containing lots of information.
+![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/fcc1c29a-1c1c-49c7-a0c3-678861de4684)  
+- **Source Port** 
+  - A high-numbered port chosen from a special section of ports known as ephemeral ports. 
+    - Required to keep lots of outgoing connections separate. 
+      - Helps to make sure that when we send out data for a website, the data goes back to who requested it. 
+        - >EX: Requesting to access Facebook goes back to Google Chrome instead of Microsoft Word Processor. 
+- **Destination Port**
+  - The port of the service the traffic is intended for. 
+    - Ports from 0-1023
+- **Sequence Number** 
+  - A 32-bit number that's used to keep track of where in a sequence of TCP segments this one is expected to be. It's used to keep track of which segment out of many, is the segment that needs to be there. 
+- **The Acknowledgment number**
+  - The number of the next expected segment. 
+    - >EX: This is segment 1, expect segment 2. 
+- **Data Offset Field**
+  - A 4-bit number that communicates how long the TCP header for this segment is. 
+    - This is so that the receiving network device understands where the actual data payload begins. 
+- **TCP Control Flags**
+  - Flags indicate a particular connection state, provide some additional helpful information for troubleshooting purposes, or handle control of a specific connection. Flags are also called control bits.
+    - SYN, URG, ACK, PSH, FIN, and RST 
+- **TCP Window** 
+  - Specifies the range of sequence numbers that might be sent before an acknowledgment is required. 
+    - This is done in order to make sure that all the expected data is actually being received, and that the sending device doesn't waste time sending data that isn't being received. 
+- **Checksum**
+  - Operates just like the checksum fields at the IP and Ethernet level. 
+    - Once all of a segment has been ingested by recipient, the checksum is calculated across the entire segment and is compared with the checksum in the header to make sure there was no data lost or corrupted. 
+- **Urgent Pointer**
+  - Used in conjunction with one of the TCP control flags to point out particular segments that might be more important than others. 
+    - Not really popular, and most likely will not find in modern networking. 
+- **Options**
+  - Rarely used, but sometimes used for more complicated flow control protocols. 
+- **Padding** 
+  - A sequence of zeroes to ensure that the data payload section begins at the expected location. 
