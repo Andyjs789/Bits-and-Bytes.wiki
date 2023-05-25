@@ -285,3 +285,28 @@ TCP is a protocol that is super reliant on acknowledgments.
   - Rarely used, but sometimes used for more complicated flow control protocols. 
 - **Padding** 
   - A sequence of zeroes to ensure that the data payload section begins at the expected location. 
+
+## TCP Control Flags and the Three-way Handshake  
+### 6 TCP Control Flags  
+This is the way TCP establishes a connection. 
+This isn't necessarily in the same order of how frequently they're sent or how important they are. 
+- **URG (Urgent)** 
+  - This indicates that this segment is considered urgent and that the urgent pointer field has more data about this. This feature of TCP isn't normally seen. 
+- **ACK (Acknowledge)**  
+  - An ACK packet is any TCP packet that acknowledges receiving a message or series of packets.  
+- **PSH (Push)** 
+  - The transmitting device wants the receiving device to push the buffering data immediately. 
+    - **Buffer** 
+     - A computing technique where a certain amount of data is held somewhere before being sent somewhere else. It's used to send large chunks of data more efficiently. By keeping some amount of data in a buffer, TCP can deliver more important sets of data. 
+- **RST (Reset)** 
+  - This means that one of the sides in a TCP connection hasn't been able to properly recover from a series of missing or malformed segments. It's a way for one of the partners in a TCP connection to tell the other that the data isn't making sense and to reset. 
+- **SYN (Synchronize)** 
+  - It's used when first establishing a TCP connection and making sure the receiving end knows to examine the sequence number field. 
+- **FIN (Finish)** 
+  - This means the transmitting computer doesn't have any more data to send and the connection can be closed. 
+- **Three Way Handshake** 
+![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/0aaa3140-2760-4959-a474-887b5461c488)  
+  - Once the three-way handshake is complete, the TCP connection is established. Now, both computers are free to send whatever data they want. 
+  - Once one of the devices in the TCP connection is ready to close, the *four-way handshake* commences. 
+![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/ff06b630-2990-4629-b584-cfaf14fcf3b0)  
+Technically the connection can stay open with only one side (Simplex mode) but this isn't very common. 
