@@ -320,7 +320,7 @@ This isn't necessarily in the same order of how frequently they're sent or how i
 ![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/ff06b630-2990-4629-b584-cfaf14fcf3b0)  
 Technically the connection can stay open with only one side (Simplex mode) but this isn't very common. 
 
-##TCP Socket States  
+## TCP Socket States  
 - **Socket**
   - The instantiation of an endpoint in a potential TCP connection. 
     - **Instantiation** 
