@@ -370,3 +370,13 @@ All the following sockets will be seen by both the Server and Client sides.
   - A device that blocks traffic that meets certain criteria. 
   - They are most commonly used at the transportation layer. 
     - Firewalls that operate at the transportation layer will have a configuration that enables them to block traffic to certain ports while allowing traffic to other ports. 
+
+# Application Layer  
+**Web Browsers and Web Servers** 
+- **Web Browsers**
+  - Chrome, Safari, Firefox, etc.. 
+- **Web Servers** 
+  - Microsoft IS, Apache, NGINX, etc.. 
+They all need to speak the same protocol. This way no matter which browser you're using, you'd still be able to speak to any server. 
+For web traffic, the application layer protocol is known as HTTP.
+- All of these different web browsers and web servers have to communicate using the same HTTP protocol specification in order to ensure correct data exchanges. 
