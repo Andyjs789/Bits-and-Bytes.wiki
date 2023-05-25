@@ -366,3 +366,7 @@ All the following sockets will be seen by both the Server and Client sides.
         - >EX: Streaming. Sometimes the videos will be missing frames but it's not really that important as long as majority of the data makes it through. 
 
 ## Firewalls  
+- **Firewall** 
+  - A device that blocks traffic that meets certain criteria. 
+  - They are most commonly used at the transportation layer. 
+    - Firewalls that operate at the transportation layer will have a configuration that enables them to block traffic to certain ports while allowing traffic to other ports. 
