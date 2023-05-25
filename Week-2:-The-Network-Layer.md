@@ -220,6 +220,14 @@ At the highest levels, core internet routers need to know about autonomous syste
       - Numbers assigned to individual autonomous systems. 
         - They are a 32bit number but they go by a single decimal number. 
           - >EX: IP: 9.100.100.100 opposed to AS19604 
+    - **Three Categories of Ports** 
+      - Given the number of ports available, they have been divided into three categories by the Internet Assigned Numbers Authority (IANA): System Ports, User Ports, and Ephemeral Ports. 
+
+        -System Ports are identified as ports 1 through 1023. System ports are reserved for common applications like FTP (port 21) and Telnet over TLS/SSL (port 992). Many still are not assigned. Note: Modern operating systems do not use system ports for outbound traffic. 
+
+        - User Ports are identified as ports 1024 through 49151. Vendors register user ports for their specific server applications. The IANA has officially registered some but not all of them. 
+
+        - Ephemeral Ports (Dynamic or Private Ports) are identified as ports 49152 through 65535. Ephemeral ports are used as temporary ports for private transfers. Only clients use ephemeral ports. 
 
 ## Non-Routable Address Space  
 The primary three ranges of non-routable address space are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. These ranges are free for anyone to use for their internal networks. It should be called out that interior gateway protocols will route these address spaces so they're are appropriate for use within an autonomous system, but exterior gateway protocols will not. 
@@ -241,7 +249,8 @@ This is all done by ports.
   - The traditional ports for http or undecrypted web traffic is ports 80. 
     - Ports are denoted with a colon after the IP address. 
       - >EX: 10.1.1.100:80
-        - This is known as a **Socket address or Socket Number**  
+        - This is known as a **Socket address or Socket Number**  \
+          - Once a TCP segment tells a service to listen for requests through a port, that listening port becomes a "socket." A **Socket** is an active port. 
 
 ## Dissection of a TCP Segment  
 TCP is a protocol that is super reliant on acknowledgments. 
@@ -307,6 +316,53 @@ This isn't necessarily in the same order of how frequently they're sent or how i
 - **Three Way Handshake** 
 ![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/0aaa3140-2760-4959-a474-887b5461c488)  
   - Once the three-way handshake is complete, the TCP connection is established. Now, both computers are free to send whatever data they want. 
-  - Once one of the devices in the TCP connection is ready to close, the *four-way handshake* commences. 
+  - Once one of the devices in the TCP connection is ready to close, it will start the *four-way handshake*.  
 ![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/ff06b630-2990-4629-b584-cfaf14fcf3b0)  
 Technically the connection can stay open with only one side (Simplex mode) but this isn't very common. 
+
+##TCP Socket States  
+- **Socket**
+  - The instantiation of an endpoint in a potential TCP connection. 
+    - **Instantiation** 
+      - The actual implementation of something defined elsewhere. 
+    - You can send traffic to any ports you want, but you're only going to get a response if a program has opened a socket on that port. 
+    - TCP sockets can exist in a lot of states:
+      - **LISTEN**
+        - Listen means that a TCP socket is ready and listening for incoming connections. 
+          - You'd see this on the server side only. 
+      - **SYN_SENT** 
+        - A synchronization request has been sent, but the connection hasn't been established yet. 
+          - You'd only see this on the client side. 
+      - **SYN_RECEIVED** 
+        - This means that a socket previously in a LISTEN state has received a synchronization request and sent a SYN/ACK back, but it hasn't received the final ACK from the client. 
+      - **ESTABLISHED** 
+        - The TCP connection is in working order and both sides are free to send each other data. 
+All the following sockets will be seen by both the Server and Client sides. 
+      - **FIN_WAIT** 
+        - This means that a FIN has been sent but the corresponding ACK from the other end hasn't been received yet. 
+      - **CLOSE_WAIT** 
+        - This means that the connection has been closed at the TCP layer, but that the application that opened the socket hasn't released its hold on the socket yet. 
+      - **CLOSED** 
+        - This means that the connection has been fully terminated and that no further communication is possible. 
+>NOTE: When troubleshooting issues at the TCP layer, make sure you check out the exact socket state definitions for the systems you're working with. 
+
+## Connection-oriented and Connectionless Protocols 
+- **Connection-oriented protocol** 
+  - Establishes a connection, and uses this to ensure that all data has been properly transmitted. 
+    - A connection at the transport layer implies that every segment of data sent is acknowledged, this way both ends of the connection always know which bits of data have definitely been delivered to the other side and which haven't. 
+      - Connection-oriented protocols are important because if a single bit is missing, the data becomes incomprehensible by the receiving end. 
+        - Remember that bit is just an electrical signal within a certain voltage range. 
+          - There are lots of variables that can disrupt a signal.
+            - Pure congestion, construction company cut a cable, power outages, etc...
+              - Our protocols at lower levels of our network model like IP and Ethernet use check sums to ensure that all the data they received was correct. 
+    - Resending data is all up to the Transport layer protocol.
+      - TCP determines when to resend the data. Since TCP expects an ACK for every bit of data it sends, it's in the best position to know what data successfully got delivered and can make the decision to resend a segment if needed. 
+        - This is why Sequence numbers are important, the segments may not come in order, but the sequence number field makes sure they get back in order. 
+  - Although there is a lot of overhead with connection-oriented protocols like TCP, all the extra traffic is important, and the connection-oriented protocols are used to make sure that every piece of data absolutely makes it to its destination. 
+- **Connectionless Protocol** 
+  - Most common connectionless protocols is User Datagram Protocol (UDP) 
+    - **UDP (User Datagram Protocol)** 
+      - UDP does not rely on connections and it doesn't support the concept of ACK. With UDP, you just set a destination port and send the packet. Normally for DNS lookups or video playback. 
+        - >EX: Streaming. Sometimes the videos will be missing frames but it's not really that important as long as majority of the data makes it through. 
+
+## Firewalls  
