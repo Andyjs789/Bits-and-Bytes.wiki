@@ -380,3 +380,15 @@ All the following sockets will be seen by both the Server and Client sides.
 They all need to speak the same protocol. This way no matter which browser you're using, you'd still be able to speak to any server. 
 For web traffic, the application layer protocol is known as HTTP.
 - All of these different web browsers and web servers have to communicate using the same HTTP protocol specification in order to ensure correct data exchanges. 
+
+## The Application Layer and the OSI Model  
+**Open Systems Interconnection model (OSI)**  
+- It's often used in academic settings or by various network certification organizations. 
+- Has 7 layers instead of 5, adding two in between the Application layer and Transports layer. 
+  - **Presentation** 
+    - Responsible for making sure that the unencapsulated application layer data is able to be understood by the application in question. 
+      - >EX: Suppose one device understands ASCII code and another device understands EBCDIC code. In that case, the data must be translated into a code that the recipient understands to determine what data has been sent. The presentation layer is responsible for translating ASCII codes to EBCDIC or vice versa.
+  - **Session** 
+    - The session layer creates communication channels, called sessions, between devices. It is responsible for opening sessions, ensuring they remain open and functional while data is being transferred, and closing them when communication ends.  
+
+## All the Layers Working in Unison  
