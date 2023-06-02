@@ -484,4 +484,5 @@ This is all for one TCP segment containing a SYN flag from one computer to a sec
 
 **URG flag**: One of the TCP control flags. URG is short for urgent. A value of one here indicates that the segment is considered urgent and that the urgent pointer field has more data about this
 
-**Urgent pointer field**: A field used in conjunction with one of the TCP control flags to point out particular segments that might be more important than others
+**Urgent pointer field**: A field used in conjunction with one of the TCP control flags to point out particular segments that might be more important than others 
+
