@@ -158,7 +158,7 @@ Out of these four, the subnet mask, the primary gateway, and DNS server are abou
   - An NTP client receives time data from one or more connected servers and uses that time data to compute a phase or frequency correction to apply to the local clock. If the time correction is only a slight change, the correction is applied gradually (called slewing) in order to avoid clock jumps.   
 
 ## DHCP in Action  
-- ** DHCP Discovery** 
+- **DHCP Discovery** 
   - The process by which a client configured to use DHCP attempts to get network configuration information. 
   - The message contains an identifier unique to the client (typically the MAC address). The message might also contain other requests, such as requested options (for example, subnet mask, domain name server, domain name, or static route). The message is sent out as a broadcast. 
   - The DHCP discovery has 4 steps. 
