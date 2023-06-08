@@ -67,4 +67,103 @@ Because UDP is connectionless (has no set up or tear down of connection) there i
 - Then it gives it to the User totaling 8 instead of 44. 
 When it comes to error recovery, UDP doesn't have any. The DNS resolver just asks again if it doesn't get a response. Because UDP doesn't need confirmations and just sends data, it will just resend the data if asked. 
 
-## Name Resolution in Practice  
+## Resource Record Types  
+-**A Record**
+  - Uses a domain name to find the IP address of a computer connected to the internet. The A in A record stands for Address. 
+    -A single "A Record" is configured for a single domain name, but a single domain name can have multiple "A Records."
+-**DNS Round Robin**  
+  - A concept that involves iterating over a list of items one by one in an orderly fashion. 
+    - >EX: Four A records for Microsoft: 10.1.1.1, 10.1.1.2, 10.1.1.3, 10.1.1.4
+      - >When a DNS resolver performs a look up of Microsoft, all four IPs are given. They would take the 1.1.1 first then the next person needing an IP will get the 10.1.1.2 as the order will shift and the 1.1.1 will go to the back of the line.  
+- **Quad A Record**
+  - Very similar to the A record, but instead returns an IPv6 address instead of an IPv4. 
+- **CNAME Record** 
+  - Used to redirect traffic from one domain to another.
+  - A Canonical Name or CNAME record is a type of DNS record that maps an alias name to a true or canonical domain name.
+    - >EX: CNAME Record for www.Microsoft.com would be Microsoft.com without the WWW. By configuring a CNAME for Microsoft.com, it will automatically redirect you to www.Microsoft.com. 
+  - CNAME allows the changes to effect all of the CNAMEs attached to the domain name. 
+    - >EX: If Microsoft's IP address changed, instead of having 4 separate "A Record" where you would have to individually change for Microsoft's new IP; You could just configure the CNAMEs and when you change the IP it is automatically done for the 4 other CNAMEs. 
+    - >EX2: But if the underlying IP address ever changes, we need to change it in two places, the A records for both microsoft.com and www.microsoft.com. By setting up a CNAME that points microsoft.com at www.microsoft.com, you'd only have to change the A record for www.microsoft.com. 
+- **Mail Exchange (MX) Record** 
+  - Used in order to deliver email to the correct server. Directs all mail traffic to get into the right location and avoids all other traffic. 
+- **Service (SRV) Record** 
+  - Used to define the location of various specific services. 
+  - Similar to MX but can be defined to return the specifics of many different service types. 
+    - >EX: Cal Dave, which is a calendar and scheduling service. 
+- **Text (TXT) Record** 
+  - Originally intended to be used only for associating some descriptive text with a domain name for human consumption. 
+    - Used to leave notes or messages that people could discover and read to learn more about arbitrary specifics of your network. 
+
+## Anatomy of a Domain Name  
+
+- **The Internet Corporation for Assigned Names and Numbers (ICANN)** 
+  - Sister organization of the IANA, and together they helped define and control both the global IP spaces along with the global DNS system. 
+    - **IANA** 
+      - Internet Assigned Numbers Authority, is an administrative function of the Internet that keeps track of IP addresses, domain names, and protocol parameter identifiers that are used by Internet standards. 
+- **Domain**
+  - Used to separate different Domain names. It moves from a TLD name server, to an authoritative name server. 
+    - **Authoritative Server** 
+      - The last two: www.'GOOGLE.COM' 
+- **Sub Domain/Host Name**
+  - The first part: 'WWW'.google.com
+- **Fully Qualified Domain Name (FQDN)**  
+  - When you combine all of these parts together (Sub Domain, Domain, TLD) 
+- **Registrar**
+  - A company that has an agreement with ICANN to sell unregistered domain names. 
+DNS can technically support up to 127 levels of domain in total, for a single fully qualified domain name. 
+Each individual section can only be 63 characters long for a Domain name and a complete FQDN is limited to a total of 255 characters. 
+
+## DNS Zones  
+
+An Authoritative name server is responsible for a specific DNS Zone. 
+- **DNS Zones** 
+  - Allow for easier control over multiple levels of a domain. 
+  - A DNS zone is an administrative space which allows for more granular control of DNS components, such as authoritative nameservers. The domain name space is a hierarchical tree, with the DNS root domain at the top. 
+    - >EX: Let's imagine a large company that owns the domain, largecompany.com. This company has offices in Los Angeles, Paris, and Shanghai. Let's say each office has around 200 people with their own uniquely named desktop computer. This would be 600A records to keep track of if it was all configured as a single zone. What the company could do instead is split up each office into their own zone. Now we can have *la.largecompany.com*, *pa.largecompany.com*, and *sh.largecompany.com* as subdomains, each with their own DNS zone. A total of four authoritative name servers would now be required for the setup. One for largecompany.com and one for each of the sub domains. 
+- **Zone Files** 
+  - Simple configuration files that declare all resource records for a particular zone. 
+  - Has to contain an SOA 
+    - **Start of Authority (SOA)** 
+      - A start of authority (SOA) record includes administrative information about your zone, as defined by the domain name system (DNS). Anytime you set up a new zone, you'll need a new SOA record. And any time you transfer one DNS zone to another, you'll need that record too. 
+- **NS Records**
+  - Indicate other name servers that might also be responsible for this zone. 
+  - NS stands for 'nameserver,' and the nameserver record indicates which DNS server is authoritative for that domain (i.e. which server contains the actual DNS records). Basically, NS records tell the Internet where to go to find out a domain's IP address. 
+- **Reverse Lookup Zone Files** 
+  - These let DNS resolvers ask for an IP and get the FQDN associated with it returned. 
+  - These files are the same as zone files, except instead of A and Quad A records which resolve names to IPs, you'll find mostly pointer resource record declarations (PTR).
+    - **Pointer Record (PTR)**
+      - Resolves an IP to a name. 
+
+## Dynamic Host Configuration Protocol 
+Every single computer on a modern TCP IP-based networks needs to have at least four things specifically configured:
+- IP Address
+- Subnet mask for the local network
+- Primary gateway
+- Name server 
+Out of these four, the subnet mask, the primary gateway, and DNS server are about the same on about every node on the network BUT the IP address needs to be different on every single node on the network. This is where DHCP comes in.
+- **Dynamic Host Configuration Protocol (DHCP)** 
+  - An application layer protocol that automates the configuration process of hosts on a network. 
+  - It automatically provides an Internet Protocol (IP) host with its IP address and other related configuration information such as the subnet mask and default gateway. 
+  - Using DHCP, you can configure a range of IP addresses that's set aside for these client devices. This ensures that any of these devices can obtain an IP address when they need one. But solves the problem of having to maintain a list of every node on the network and its corresponding IP. 
+- Standard ways that DHCP can operate:
+  - **Dynamic Allocation** 
+    - A range of IP addresses is set aside for client devices and one of these IPs is issued to these devices when they request one. Under a dynamic allocation, the IP of a computer could be different almost every time it connects to the network. 
+  - **Automatic Allocation**
+    - Very similar to dynamic allocation in that a range of IP addresses is set aside for assignment purposes. The difference lies in that the DHCP server is asked to keep track of which Ips is assigned to each device, having the DHCP server assigning the same IP to the same machine as much as possible. 
+  - **Fixed Allocation** 
+    - Requires a manually specific list of MAC address and their corresponding IPs. 
+      - When a computer requests an IP, the DHCP server looks for its MAC address in a table and assigns the IP that corresponds to that MAC address. If the MAC address isn't found, the DHCP server might fall back to automatic or dynamic allocation, or it might refuse to assign an IP altogether. This can be used as a security measure to ensure that only devices that have had their MAC address specifically configured at the DHCP server will ever be able to obtain an IP and communicate on the network, similar to whitelisting. 
+- **Network Time Protocol (NTP)** 
+  - Used to keep all computers on a network synchronized in time. 
+  - An NTP client receives time data from one or more connected servers and uses that time data to compute a phase or frequency correction to apply to the local clock. If the time correction is only a slight change, the correction is applied gradually (called slewing) in order to avoid clock jumps.   
+
+## DHCP in Action  
+- ** DHCP Discovery** 
+  - The process by which a client configured to use DHCP attempts to get network configuration information. 
+  - The message contains an identifier unique to the client (typically the MAC address). The message might also contain other requests, such as requested options (for example, subnet mask, domain name server, domain name, or static route). The message is sent out as a broadcast. 
+  - The DHCP discovery has 4 steps. 
+    - **Server Discovery step** 
+      - The DHCP client sends what's known as a DHCP discover message out onto the network, but since it doesn't have an IP and it doesn't know the IP of the DHCP server, a specially crafted broadcast message is formed instead. 
+    - ![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/dd245812-eeb4-4ef2-a4d8-63f65897294f)  
+      - DHCP listens on UDP port 67 and DHCP discovery messages are always sent from UDP port 68. The DHCP discover message is encapsulated in a UDP datagram with a destination port of 67 and a source port of 68. This is then encapsulated inside of an IP datagram with a destination IP of 255.255.255.255 and a source IP of 0.0.0.0. This broadcast message would get delivered to every node on the local area network, and if a DHCP server is present, it would receive this message. Next, the DHCP server would examine its own configuration and would make a decision on what, if any, IP address to offer to the client. This will depend on if it's configured to run with dynamic, automatic or fixed address allocation. The response would be sent as a DHCP offer message with a destination port of 68, a source port of 67, a destination broadcast IP of 255.255.255.255, and its actual IP as the source. Since the DHCP Offer is also a broadcast, it would reach every machine on the network. The original client would recognize that this message was intended for itself. This is because the DHCP offer has the field that specifies the MAC address of the client that sent the DHCP discover message. The client machine would now process this DHCP offer to see what IP is being offered to it. Technically, a DHCP client could reject this offer.  the DHCP client would respond to the DHCP offer message with a DHCP request message. This message essentially says, yes, I would like to have an IP that you offered to me. Since the IP hasn't been assigned yet, this is again sent from an IP of 0.0.0.0 and to the broadcast IP of 255.255.255.255. Finally, the DHCP server receives the DHCP request message and respond with a DHCPACK or DHCP Acknowledgement message. This message is again sent to a broadcast IP of 255.255.255.255, and with a source IP corresponding to the actual IP of the DHCP server. Again, the DHCP client would recognize that this message was intended for itself by inclusion of its MAC address in one of the message fields. The networking stack on the client computer can now use the configuration information presented to it by the DHCP server to set up its own network layer configuration. At this stage, the computer that's acting as the DHCP client should have all the information it needs to operate in a full-fledged manner on the network it's connected to. 
+        - All of this configuration is known as **DHCP lease**, as it includes an expiration time. A DHCP lease might last for days or only for a short amount of time.
