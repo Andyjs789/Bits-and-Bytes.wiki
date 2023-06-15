@@ -134,7 +134,7 @@ An Authoritative name server is responsible for a specific DNS Zone.
     - **Pointer Record (PTR)**
       - Resolves an IP to a name. 
 
-## Dynamic Host Configuration Protocol 
+# Dynamic Host Configuration Protocol  
 Every single computer on a modern TCP IP-based networks needs to have at least four things specifically configured:
 - IP Address
 - Subnet mask for the local network
@@ -167,3 +167,43 @@ Out of these four, the subnet mask, the primary gateway, and DNS server are abou
     - ![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/dd245812-eeb4-4ef2-a4d8-63f65897294f)  
       - DHCP listens on UDP port 67 and DHCP discovery messages are always sent from UDP port 68. The DHCP discover message is encapsulated in a UDP datagram with a destination port of 67 and a source port of 68. This is then encapsulated inside of an IP datagram with a destination IP of 255.255.255.255 and a source IP of 0.0.0.0. This broadcast message would get delivered to every node on the local area network, and if a DHCP server is present, it would receive this message. Next, the DHCP server would examine its own configuration and would make a decision on what, if any, IP address to offer to the client. This will depend on if it's configured to run with dynamic, automatic or fixed address allocation. The response would be sent as a DHCP offer message with a destination port of 68, a source port of 67, a destination broadcast IP of 255.255.255.255, and its actual IP as the source. Since the DHCP Offer is also a broadcast, it would reach every machine on the network. The original client would recognize that this message was intended for itself. This is because the DHCP offer has the field that specifies the MAC address of the client that sent the DHCP discover message. The client machine would now process this DHCP offer to see what IP is being offered to it. Technically, a DHCP client could reject this offer.  the DHCP client would respond to the DHCP offer message with a DHCP request message. This message essentially says, yes, I would like to have an IP that you offered to me. Since the IP hasn't been assigned yet, this is again sent from an IP of 0.0.0.0 and to the broadcast IP of 255.255.255.255. Finally, the DHCP server receives the DHCP request message and respond with a DHCPACK or DHCP Acknowledgement message. This message is again sent to a broadcast IP of 255.255.255.255, and with a source IP corresponding to the actual IP of the DHCP server. Again, the DHCP client would recognize that this message was intended for itself by inclusion of its MAC address in one of the message fields. The networking stack on the client computer can now use the configuration information presented to it by the DHCP server to set up its own network layer configuration. At this stage, the computer that's acting as the DHCP client should have all the information it needs to operate in a full-fledged manner on the network it's connected to. 
         - All of this configuration is known as **DHCP lease**, as it includes an expiration time. A DHCP lease might last for days or only for a short amount of time.
+
+# NAT  
+- **Network Address Translation (NAT)**  
+  - A technique instead of a defined standard. 
+    - NAT is a method to translate a private to public IP address or in some cases a Private to Private IP addresses.  
+      - Allows the gateway to rewrite the source IP of an outgoing IP datagram while retaining the original IP in order to rewrite the response. 
+      - The reasons for this method ranges from security safeguards to preserving the limited amount of available IPV4 space. 
+  - NAT in action
+    - Computer A wants to send Computer B a datagram. They are on two different IPs. 
+    - The datagram gets to the router and the router changes the source of the IP. 
+    - Computer B responds and when it does, the router will again change the source IP of Computer B when it is sent to Computer A. 
+NAT is hiding the IP of Computer A from Computer B and vise versa. 
+  - This is known as **IP masquerading**. 
+    - With this, You could have hundreds of computers all having their IPs hidden and when this happens, it's known as **one-to-many NAT**.  
+
+## NAT and the Transport Layer  
+  - With one-to-many NAT, we have hundreds or possible thousands of responses all directed at the same IP and the router at this IP needs to figure out which responses go to which computer. 
+    - **Port Preservation** 
+      - A technique where the source port chosen by a client is the same port used by the router. 
+        -> Ex: A computer is trying to make an outbound connection and has chosen a random port form the ephemeral ports ranging from 49,152 - 65,535, lets say 51,300. Once this outbound connection gets to the router, it performs network address translation and places its own IP in the source address field of the IP datagram, but it leaves the source port in the TCP datagram the same, and stores this data internally in a table. This way, when the traffic returns to the router on port 51,300, the router knows it is going to that specific computer. If TWO of the same ports have are trying to be in use, the second will be given a different port. 
+    - **Port Forwarding** 
+      - A technique where specific destination ports can be configured to always be delivered to specific nodes. 
+        - ![dsfas](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/afd4d11d-5adc-4354-9ec3-57694bf66f51)  
+        - Let's say there's a web server configured with an IP of 10.1.1.5. With port forwarding, no one would even have to know this IP. Prospective web clients would only have to know about the external IP of the router, let's say it's 192.168.1.1. Any traffic directed at port 80 on 192.168.1.1 would get automatically forwarded to 10.1.1.5. Response traffic would have the source IP rewritten to look like the external IP of the router. This technique not only allows for IP masquerading, it also simplifies how external users might interact with lots of services all run by the same organization. 
+
+## Regional internet registries (RIRs)  
+IANA assigns IP address blocks to the five regional internet registries (RIRs). An RIR is an organization that manages internet number resources within a geographical region. IANA is responsible for assigning address blocks to five Regional Internet Registries (RIRs):
+
+AFRINIC - Africa
+
+ARIN - USA, Canada, and parts of the Caribbean
+
+APNIC - Most of Asia, Australia, New Zealand, and Pacific Island nations
+
+LACNIC - Central America, South America, and the remaining parts of the Caribbean not covered by ARIN
+
+RIPE - Europe, Russia, Middle East, and portions of Central Asia
+
+Your computer gets its IP address directly from an RIR, not the IANA.
+
