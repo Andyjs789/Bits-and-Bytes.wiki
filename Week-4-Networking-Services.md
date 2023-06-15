@@ -207,3 +207,21 @@ RIPE - Europe, Russia, Middle East, and portions of Central Asia
 
 Your computer gets its IP address directly from an RIR, not the IANA.
 
+# VPNs and Proxies  
+**Virtual Private Networks (VPN)** 
+- The opportunity to establish a protected network connection when using public networks. VPNs encrypt your internet traffic and disguise your online identity. This makes it more difficult for third parties to track your activities online and steal data. 
+- They are a tunneling protocol, which means they provision access to something not locally available. 
+-> EX: The employee could use a VPN client to establish a VPN tunnel to their company network. This would provision their computer with what's known as a virtual interface with an IP that matches the address space of the network they've established a VPN connection to. By sending data out of this virtual interface, the computer could access internal resources, just like if it was physically connected to the private network. Most VPNs work by using the payload section of the transport layer to carry an encrypted payload that actually contains an entire second set of packets, the network, the transport, and the application layers of a packet intended to traverse the remote network. Basically, this payload is carried to the VPN's endpoint where all the other layers are stripped away and discarded. Then the payload is unencrypted, leaving the VPN server with the top three layers of a new packet. This gets encapsulated with the proper data link layer information and sent out across the network. This process is completed in the inverse in the opposite direction. 
+-> Another EX: VPNs can also be used to establish site-to-site connectivity. Conceptually, there isn't much difference between how this works compared to our remote employees situation. It's just that the router, or sometimes a specialized VPN device on one network, establishes the VPN tunnel to the router or VPN device on another network. This way, two physically separated offices might be able to act as one network and access network resources across the tunnel. 
+
+# Proxy Service  
+**Proxy Service** 
+  - A system or router that provides a gateway between users and the internet. Therefore, it helps prevent cyber attackers from entering a private network. It is a server, referred to as an "intermediary" because it goes between end-users and the web pages they visit online.  
+  - It doesn't refer to any specific implementation. Proxies exist at almost every layer of our networking model. There are dozens and dozens of examples of proxies you might run into during your career.
+    - Benefits: 
+      - Anonymity, Security, Content filtering, Increased performance. 
+**Web Proxy** 
+  - Built for web traffic. 
+    ->EX: Twitter might decide that accessing Twitter during work hours reduces productivity. By using a web proxy, they can direct all web traffic to it, allow the proxy to inspect what data is being requested and then allow or deny this request depending on what site is being accessed. 
+**Reverse Proxy** 
+  - A server that sits in front of web servers and forwards client (e.g. web browser) requests to those web servers. Encrypting and decrypting data is a process that can take a lot of processing power. Reverse proxies are now implemented in order to use hardware built specifically for cryptography to perform the encryption and decryption work so that the web servers are free to just serve content. 
