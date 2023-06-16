@@ -80,7 +80,7 @@ It uses light for data transmission instead of electrical currents.
     - A setup where fiber technologies are used for data delivery to an individual building or basement. After that, twisted pair copper is typically used to actually connect those inside of the building. 
   - **Fiber to the home (FTTH)** 
     - Each individual resident in a neighborhood or apartment building has fiber running to them. 
-  - FTTH and FTTB may both also be referred to as **Fiber tot he premises (FTTP).**
+  - FTTH and FTTB may both also be referred to as **Fiber to the premises (FTTP).**
 Instead of a modem, the demarcation point for fiber technologies is known as ONT. 
   -> Demarcation: the physical point at which the public network of a telecommunications company ends and the private network of a customer begins.  
   - **Optical Network Terminator (ONT)** 
