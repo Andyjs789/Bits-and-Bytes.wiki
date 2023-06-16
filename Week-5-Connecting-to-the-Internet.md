@@ -1,4 +1,4 @@
-#Connecting to the Internet  
+# Connecting to the Internet  
 ## POTS and Dial-up  
 ### Dial-up and Modems  
  
@@ -80,7 +80,7 @@ It uses light for data transmission instead of electrical currents.
     - A setup where fiber technologies are used for data delivery to an individual building or basement. After that, twisted pair copper is typically used to actually connect those inside of the building. 
   - **Fiber to the home (FTTH)** 
     - Each individual resident in a neighborhood or apartment building has fiber running to them. 
-  - FTTH and FTTB may both also be referred to as ** Fiber tot he premises (FTTP).**
+  - FTTH and FTTB may both also be referred to as **Fiber tot he premises (FTTP).**
 Instead of a modem, the demarcation point for fiber technologies is known as ONT. 
   -> Demarcation: the physical point at which the public network of a telecommunications company ends and the private network of a customer begins.  
   - **Optical Network Terminator (ONT)** 
@@ -187,3 +187,6 @@ Imagine one network of computers on one side of the country and another network 
       - A communication protocol used for WAN transport. The SONET or SDH communication protocols define how point-to-point links communicate over fiber optics cables. 
     - **Multiprotocol Label Switching (MPLS)** 
       - A technique for optimizing network routing. MPLS replaces inefficient table lookups for long network addresses with short path labels. These labels direct data from node to node.  
+
+### Point-to-Point VPNs aka Site to Site VPN  
+These VPN establishes a VPN tunnel between two sites. This operates a lot like the way that a traditional VPN setup lets individual users act as if they're on the network they're connecting to. It's just that the VPN tunneling logic is handled by network devices at either side so that users don't all have to establish their own connections. 
