@@ -190,3 +190,297 @@ Imagine one network of computers on one side of the country and another network 
 
 ### Point-to-Point VPNs aka Site to Site VPN  
 These VPN establishes a VPN tunnel between two sites. This operates a lot like the way that a traditional VPN setup lets individual users act as if they're on the network they're connecting to. It's just that the VPN tunneling logic is handled by network devices at either side so that users don't all have to establish their own connections. 
+
+## Wireless Networking  
+### Intro to Wireless Networking Technologies  
+
+  - The most common specifications for how wireless networking devices should communicate are defined by the IEEE 802.11 standards. This set of specifications, also called the 802.11 family make-up the set of technologies we call Wi-Fi. 
+    - 802.11 is an evolving family of specifications for wireless local area networks (WLANs) developed by a working group of the Institute of Electrical and Electronics Engineers (IEEE). There are several specifications in the family and new ones are occasionally added. **802.11 = Wi-Fi** 
+    - Different 802.11 standards generally use the same basic protocol, but might operate at different frequency bands. 
+  - **Frequency Bands** 
+    - A certain section of the radio spectrum that's been agreed upon to be used for certain communications. 
+      - North America FM radio transmission operates between 88 and 108 megahertz. 
+        - This specific frequency band is called the FM broadcast band. 
+    - Wi-Fi commonly operate on 2.4 gigahertz and 5 gigahertz bands 
+      - There are lots of 802.11 specifications, some common ones are 802.11b, 802.11a,802.11g,802.11n and 802.11ac
+        - These are in order that they were adopted. 
+  - In terms of our networking model, you should think of 802.11 protocols as defining how we operate at both the phyiscal and the data link layers. 
+  - A 802.11 frame has a number of fields. 
+    - ![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/c7d066fe-8706-456b-81a0-53d7ec3a5554)  
+
+    - **Control Field** 
+      - This field is 16 bits long and contains a number of sub-fields that are used to describe how the frame itself should be processed, it indicates the amount of data in the message. 
+        - This includes what version of the 802.11 was used. 
+    - **Duration Field** 
+      - It specifies how long the total frame is, the receiver knows how long it should expect to have to listen to the transmissions. 
+    - **4 Address fields** 
+      - **Wireless access point:** A device that bridges the wireless and wired portions of a network.
+        -  A single wireless network might have lots of different access points to cover a large area. Devices on a wireless network will associate with a certain access point. This is usually the one they're physically closest to. But it can also be determined by all sorts of other things like general signal strength and wireless interference. Associations isn't just important for the wireless device to talk to a specific access point. It also allows for incoming transmissions to the wireless device to be sent by the right access point. 
+      - There are four because there needs to be room to indicate which wireless access point should be processing the frame. 
+        - First we have our normal source address field, which would represent the MAC address of the sending device. 
+        - Second we'd have the intended destination on the network.
+        - Third we have a receiving address.
+          - The receiving address would be the MAC address of the access point that should receive the frame. 
+        - Fourth we have a transmitter address.
+          - The transmitter address would be the MAC address of whatever has just transmitted the frame. 
+
+        -![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/1706c4d4-25b5-46af-ad10-c68eb79e5dc6)  
+          - The above diagram illustrates the difference between various addresses. 
+            - SA(Source Address): Source of the data (MSDU)  --> STA1 
+            - TA(Transmitter Address) : STA that transmitted the frame --> STA1, AP1, AP2 
+            - RA(Receiver Address) : Immediate recipient of the frame --> AP1, AP2, STA2 
+            - DA(Destination Address) : Final recipient of the data (MSDU) --> STA2 
+            - BSSID (Basic Service Set IDentifier) : Unique identifier of the BSS, e.g,  the MAC address of the AP in an infrastructure network --> AP1, AP2 
+In a lot of situations the destination and receiver address will be the same, just like how the source and transmitter address can be the same. 
+    - **Sequence Control Field** 
+      - 16 bits long and mainly contains a sequence number used to keep track of the ordering of frames. 
+    - **Data Payload** 
+      - All of the data of the protocols further up the stack. 
+    - **Frame check Sequence** 
+      - Contains a checksum used for cyclical redundancy check, just like the ethernet. 
+
+### Wi-Fi6  
+Wi-Fi 6, formerly known as 802.11ax, is one of the largest leaps in Wi-Fi technology since its introduction. 
+
+**Benefits of WiFi6** 
+The Wi-Fi 6 network protocol is faster and more efficient for networks with a larger number of connected devices.
+  - Key benefits of Wi-Fi 6 technology include:
+    - **Higher data rates:** Band splitting or increased client group sizes allow for uploading and downloading greater amounts of data.
+    - **Increased band capacity:** Band utilization increased from 80mHz to 160mHz, creating a faster connection from the router to connected devices.
+    - **Better performance:** The input/output streams are doubled from the 4 by 4 allowed by Wi-Fi 5, to 8 by 8 in Wi-Fi 6, allowing more clients to be grouped. 
+    - **Improved power efficiency:** Devices only connect to the network when sending or receiving data, increasing battery life. 
+
+**Capabilities of Wi-Fi 6** 
+Wi-Fi 6 technology improves functionality and connectivity.
+  - **Channel sharing** for better efficiency and shortens the time it takes to send data once a user gives the send command. 
+    - **Target Wake Time (TWT)** improves the network speed and increases battery life by allowing battery-powered devices to sleep when not in use. 
+    - **Multi-user MIMO (Multiple Input, Multiple Output)** wireless technology allows more data to be transferred simultaneously. This ability increases capacity and efficiency in high bandwidth applications like voice calls or video streaming.
+    - **160 MHz channel utilization** gives more space for transmitting data and increases bandwidth capability.
+    - **1024 Quadrature amplitude modulation** combines two signals into a single channel, so more data is encoded.
+    - **Orthogonal Frequency Division Multiple Access (OFDMA)** allows for bandwidth splitting, which is assigned dynamically by the access point to separate devices. 
+    - **Transmit beamforming** is a technique that sends signals that allow for more efficient higher data rates by targeting each connected device.
+
+**Wi-Fi 6E extends Wi-Fi 6 into 6 GHz**  
+Wi-Fi6E is an additional certification for Wi-Fi 6 that has all of the features of Wi-Fi 6 but adds a third 6 GHz band. Wi-Fi 6E has more channels to use to broadcast, including 14 more 80MHz channels and seven more 160MHz channels. The additional channels allow networks with Wi-Fi 6E for better performance even when streaming high-definition video or using virtual reality devices. 
+
+### Alphabet Soup  
+
+**Wi-Fi 2.4 GHz and 5 GHz frequencies**  
+  - There are multiple wireless technologies available today that use various frequencies ranging from radio to microwave bands. 
+    - These wireless technologies include Wi-Fi, Z-Wave, ZigBee, Thread, Bluetooth, and Near Field Communication (NFC). 
+  - Radio and microwave frequency bands each have specific ranges that are divided into channels. Wi-Fi uses the 2.4 GHz and 5 GHz microwave radio frequency band ranges for sending and receiving data. Some Wi-Fi routers use multiple channels within each range to avoid signal interference and to load-balance network traffic.
+  - The following is a comparison of the performance characteristics between both frequency bands:
+    - **2.4 GHz** 
+      - **Advantages:** 
+        - Has the longest signal range from 150 feet (45 meters) indoors to 300 feet (92 meters) outdoors. 
+        - Can pass through walls and other solid objects. 
+      - **Disadvantages:** 
+        - The long signal range also increases the chances of Wi-Fi traffic being intercepted by cybercriminals. 
+        - Includes a limited number of channels. Can range from 11 to 14 channels, depending on regulations in the country of use. 
+        - Can experience network traffic congestion and interference with other Wi-Fi networks and wireless technologies, such as BlueTooth, that overlap the 2.4 GHz frequency bands. 
+        - Microwave ovens also work in the 2.4 GHz frequency band and can cause Wi-Fi interference. 
+        - Under specific conditions, the maximum achievable data rate is 600 Mbps. 
+    - **5 GHz** 
+      - **Advantages** 
+        - Includes significantly more channels than 2.44 GHz. 
+        - Experiences fewer interference problems and less wireless network traffic congestion than 2.4 GHz. 
+        - Can achieve over 2 Gbps data transfer speeds under specific conditions. 
+      - **Disadvantages** 
+        - The wireless range is limited to 50ft indoors and 100ft outdoors. 
+        - Does not penetrate walls and other solid objects as well as 2.4 GHz. 
+
+**IEEE 802.11 standards**  
+  - In 1997, the Institute of Electrical and Electronics Engineers (IEEE) ratified the first 802.11 standard for wireless fidelity (later branded as Wi-Fi). The standard was first published for use by computer device manufacturers to use as a common protocol for wireless communications. 
+  - The IEEE has amended the 802.11 specifications multiple times over the years with updates and additional enhancements to 802.11 Wi-Fi. The IEEE names each new amendment with one or two letters appended to 802.11 (e.g., 802.11n or  802.11ax). The IEEE plans to continue updating the 802.11 specifications until a new technology replaces Wi-Fi. 
+  - The majority of wireless networks use the IEEE 802.11 standards for Wi-Fi. Wi-Fi networks include client devices (e.g., laptops, tablets, smartphones, IoT devices, etc.) that are configured to connect to wireless access points. 
+    - This configuration is referred to as **Infrastructure mode.** 
+  - Access points can serve both wireless and wired network traffic. For wired traffic, the access point works as a bridge between wireless devices and a wired network. The access point connects to an Ethernet switch through a wired Ethernet cable.  
+
+The various amended 802.11 specifications use the same fundamental data link protocol. However, some characteristics may vary at the OSI physical layer, including: 
+  - Signal ranges 
+  - Modulation techniques 
+  - Transmission bit rates 
+  - Frequency bands 
+  - Channels 
+
+This picture will show the updates of 802.11 over the years. 
+![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/df383c08-3c9e-4143-8f81-fb6c70479485)  
+
+**IEEE 802.11 major updates list:**  
+  - **802.11a (1999) - Wi-Fi 2** 
+    - Designed for 5 GHz frequency band only 
+    - Offered a maximum data rate of 54 Mbps 
+    - Offered a maximum signal range of 400 feet (120 m) 
+    - Defined 23 non-overlapping channels at 20 MHz wide 
+  - **802.11b (1999) - Wi-Fi 1**
+    - Designed for 2.4 GHz frequency band only 
+    - Offered a maximum data rate of 11 Mbps 
+    - Offered a maximum signal range of 450 feet (140 m) 
+    - Defined 14 overlapping channels (frequent cause of interference) 
+  - **802.11g (2003) update to 802.11b - Wi-Fi 3**
+    - Improved 2.4 GHz frequency band only 
+    - Increased the maximum data rate to 54 Mbps 
+  - **802.11n (2009) bandwidth increase - Wi-Fi 4**
+    - Improved both 2.4 GHz and 5 GHz frequency bands
+    - Access points could offer “dual-band” support with each band implemented by a separate radio. 
+    - Increased bandwidth and reliability with “multiple input multiple output" (MIMO) technology. 
+    - Allowed “channel bonding” for 5 GHz (two adjacent channels could be combined). 
+    - Increased the maximum data rate to 72 Mbps per stream and 150 Mbps per stream for bonded channels. With specific configurations, the maximum data rate could be as high as 600 Mbps. 
+    - Increased maximum signal range of 825 feet (250 m) 
+  - **802.11ac (2014) and Wave 2 (2015) bandwidth increases - Wi-Fi 5**
+    - Improved the 5 GHz frequency band only, though access points could still offer dual band support for older 2.4 GHz specifications.
+    - Access points could offer triband support (one 2.4 GHz and two 5 GHz radios). 
+    - Supported wider bonded channels at 80 and 160 MHz. 
+    - Allowed up to eight streams with each 80 MHz channel. 
+    - Increased maximum data rates to 1 Gbps and could be as high as 2.2 Gbps for specific configurations. Wave 2 increased the maximum data rate to 6.9 Gbps. 
+    - Increased sent data transmissions to up to 4 clients at the same time. This was achieved by allowing access points to use multiple antennas through downlink multiuser MIMO (DL MU-MIMO) technology. 
+  - **802.11ax (2019) bandwidth increases - Wi-Fi 6**
+    - Improved data stream rates to 600 Mbps per 80 MHz channel, with combined data rates of over 1 Gbps for the 2.4 GHz frequency and 4.8 Gbps for the 5 GHz frequency. 
+    - Increased sent data transmissions to up to 8 clients at the same time with downlink MU-MIMO. 
+    - Added support for full-duplex MU-MIMO to receive uplink data from multiple client devices. 
+    - Added support for “orthogonal frequency division multiple access” (OFDMA), which works with MU-MIMO to sustain high data rates during periods of high client device traffic. 
+    - Requires all client devices to use WPA3 security protocols. 
+  - **Wi-Fi 6e (2020) bandwidth increases**
+    - Added support for a new 6 GHz frequency band, which has a combined maximum data rate speed of 10 Gbps (shared by multiple devices). 
+    - Added new channels to reduce interference. 
+    - Improved frequency space for 80 and 160 MHz channels. 
+
+### Internet of Things (IOT) Transfer Protocols  
+The Internet of Things (IoT) describes the network of physical objects—“things”—that are embedded with sensors, software, and other technologies for the purpose of connecting and exchanging data with other devices and systems over the internet. 
+
+**Data Protocol models used with IoT** 
+There are two common data protocol models to illustrate how low-power IoT devices share data: 
+  - **Request/Response model:** Often used in distributed systems where the communication flow between servers and clients consists of requests and responses for data. Examples include HTTP and CoAP (described in the “IoT data protocols at the application layer” section below) 
+  - **Publish/Subscribe model:** A framework for message exchanges between publishers (hosts) and subscribers (clients) that are routed through a broker. Subscribers can sign up to a channel to receive notices through the broker when the publisher releases new messages. Examples: MQTT and AMQP (described in the “IoT data protocols at the application layer” section below).
+
+### IoT Data Protocols at the Application Layer  
+IoT devices can collect environmental data around their physical location (e.g., temperature),  equipment data (e.g., maintenance status), and metered data (e.g., electricity usage). Data protocols are needed to transfer and format the data for use by applications that interface with either humans or automated systems. IoT devices can be configured to use various data transfer and formatting protocols at the OSI application/software layer of communication. 
+
+  - Most IoT devices can use at least one of the following data transfer protocols:
+
+    - **HyperText Transfer Protocol / Secure (HTTP/HTTPS):** HTTP and HTTPS are the most widely used information transfer protocols across the World Wide Web (WWW). The protocols define how information is formatted and transmitted. HTTP/HTTPS uses ASCII formatting, has a header size of 8 bytes, and is designed for transmitting documents. HTTP/HTTPS use either Transmission Control Protocol (TCP) or User Datagram Protocol (UDP) for sending information across the internet. HTTP/HTTPS uses the request/response model. When a website address is entered into a browser, HTTP/HTTPS sends a request to the site’s web server, which then returns an HTTP/HTTPS formatted response to the browser. The protocols use ports 80 or 8080 and data security is provided on the HTTPS version of the protocol. HTTP is supported by Google Cloud IoT Core for device-to-cloud communication. 
+    - **Machine-to-Machine (M2M) Communication Protocols:** A set of direct communication methods for low-power devices, machines, and systems. There are three primary architectural and protocol groups in M2M electronic communications: 
+      - **Representational State Transfer (REST):** An architectural style for communication amongst web accessible systems. 
+      - **Service-oriented Architectures (SOA):** An architecture for data exchanges in industrial automation systems.  
+      - **Message Oriented Protocols:** A protocol for asynchronous data transfers for distributed systems. 
+
+    - **Message Queue Telemetry Transport (MQTT):** An IoT data-centric interaction protocol for M2M that uses a simple publish-subscribe model. MQTT supports Quality of Service (QoS), uses TCP for sending information, and utilizes Secure Sockets Layer (SSL) and Transport Layer Security (TLS) for security. MQTT using binary format and 2-byte header sizes for efficient messaging. MQTT is supported by Google Cloud IoT Core for device to cloud communication. 
+    - **Constrained Application Protocol (CoAP):** A web transfer protocol for IoT constrained nodes and networks designed for M2M applications. CoAP is used for IoT applications like building automation and smart energy management. CoAP is very similar to HTTP: both are based on the REST model and both place resources on a server that is accessible to clients via a URL. 
+    - **Advanced Message Queuing Protocol (AMQP):** An open standard for messaging amongst applications in different organizations and/or platforms. Its purpose is to remove vendor lock-in for app communication. In addition to interoperability, AMQP also offers reliability and security. 
+    - **Extensible Messaging and Presence Protocol (XMPP):** A decentralized, open standard for chat, messaging, video and voice calls, collaboration tools, and more. Built upon Jabber, XMPP offers a proven communication technology that is extensible, flexible, and diverse. 
+    - **Data Distribution Service (DDS):** An API standard and middleware protocol from the Object Management Group. Middleware exists in the OSI applications layer, between software and the operating system. DDS uses the publish-subscribe communications model. DDS is also data-centric, provides low-latency data connectivity, and helps the devices in an IoT ecosystem share data more efficiently. DDS is reliable, scalable, and provides control of QoS parameters, including bandwidth and resource limits. 
+
+## Wireless Network Configurations  
+  - **Ad-hoc Networks** 
+    - A wireless network that allows easy connection establishment between wireless client devices in the same physical area without the use of an infrastructure device, such as an access point or a base station. 
+    - Every device involved with the network communicates with every other device within range. 
+      - People will use it to share/exchange photos, videos, and contact. 
+      - Can be used in industrial or warehouse settings where the pieces of equipment might need to communicate with each other but nothing else. 
+      - 
+  - **Wireless LANS or WLANS** 
+    - One or more access points act as a bridge between wireless and wired network. 
+      - WLANS can connect any device using wireless communication 
+  - **Mesh Network** 
+    - A group of connectivity devices, such as Wi-Fi routers that act as a single network, so there are multiple sources of connectivity around your house instead of just a single router. Google calls the first mesh device you set up a router, and each additional mesh device a point.  
+
+## Wireless Channels  
+  - **Channels** 
+    - Individual, smaller sections of the overall frequency band used by a wireless network. 
+    - A specific division of frequencies in a specific wireless band. 
+    - They help address Collision Domain
+      - Anyone network segment where one computer can interrupt another.  
+      - So when two or more transmissions occur at the same time, also called a collision, all devices in question have to stop their transmissions. They wait a random amount of time and try again when things quiet down. This really slows things down.  
+        - Collisions have been mostly reduced on wired networks through **Switches.** 
+          - A network switch forwards data packets between devices. Switches send packets directly to devices, rather than sending them to networks like a router does. 
+  - When we discussed the frequency bands we used by Wi-Fi, we just mentioned 2.4 gigahertz and five gigahertz. This is because that's really just shorthand for where these frequency bands actually begin for wireless networks that operate on the 2.4 gigahertz band. What we really mean is that they operate on roughly the band from 2.4 gigahertz to 2.5 gigahertz between these two frequencies are a number of channels, each with a width of a certain megahertz. Since different countries and regions have different regulatory committees for what radio frequencies might be used for what. Exactly how many channels are available for use depends on where in the world you are. 
+  - Some channels overlap, but some are far enough apart so they won't interfere with each other at all. Let's look again at an 802.11 B network running on the 2.4 gigahertz band because it's really the simplest and the concepts translate to all other 802.11 specifications. 
+    - ![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/405bbe4a-ef5d-4f1c-a71b-f1a47dd4cf79)  
+      - As you can see in the image, with a channel width of 22 megahertz, Channel 1 with its midpoint at 2.412 megahertz is always completely isolated from channel 6with its midpoint at 2.437 megahertz. For an 802.11 B network this means that channels 1 and 6 and 11 are the only ones that never overlap at all. 
+
+### Wireless Security  
+  - **Wired Equivalent Privacy (WEP)** 
+    - An encryption technology that provides very low level of privacy. 
+    - It's important to know that the number of bits in an encryption key corresponds to how secure it is. The more bits in a key the longer it takes for someone to crack the encryption. 
+    - WEP only uses 40 bits and could be cracked in just a few minute. 
+  - **Wi-Fi Protected Access (WPA)** 
+    - Uses 128-bit key by default. 
+  - **WPA 2 (Most common)** 
+    - Uses a 256-bit key by default. 
+  - **MAC Filtering** 
+    - You configure your access points to only allow for connections from a specific set of MAC addresses belonging to devices you trust. 
+    - This doesn't do anything more to help encrypt wireless traffic being sent through the air, but it does provide an additional barrier preventing unauthorized devices from connecting to the wireless network itself. 
+
+### Protocols and Encryption  
+
+  - WPA3 will be replacing WPA2 and here are the advantages: 
+    - Simplified wireless security 
+    - Stronger authentication  
+    - Powerful encryption  
+    - Stable business continuity 
+    - Enhanced security methods 
+    - Replacement for legacy protocols 
+    - Protected Management Frames (PMF) requirement for enterprise networks 
+WPA3 offers two versions, a personal and an enterprise version.
+
+**WPA3-Personal**  
+WPA3-Personal is intended for individual users and personal/home Wi-Fi networks. This protocol addresses common cybersecurity weaknesses that affect consumers’ wireless devices. It also simplifies Wi-Fi security for users. The improvements to WPA3-Personal include:
+  - **Natural password selection**  
+    - Gives users the ability to set passwords that are easier for the user to remember. 
+  - **Increased ease of use:** 
+    - Users do not need to change the way they connect to Wi-Fi to benefit from WPA3’s improved security. 
+  - **Forward secrecy:** 
+    - If a password is stolen, WPA3 can continue to protect data that is transmitted. 
+  - **Simultaneous Authentication of Equals (SAE):** 
+    - WPA3-Personal improves upon the WPA2-Personal Pre-Shared Key (PSK) handshake protocol. SAE uses PSK to generate a Pairwise Master Key (PMK). The PMK uses password-based authentication and is shared between a Wi-Fi access point and a wireless device. The pair use a complex, multi-stage process for proving to one another that they each possess the PMK. This complex handshake makes it extremely difficult for cybercriminals to intercept packets in order to extract an identifiable authentication key. If the SAE transaction is successful, the wireless device will pass the authentication stage and gain access to the secured Wi-Fi network. 
+
+The SAE authentication also reduces the probability of successful dictionary and brute force attacks, in which cybercriminals try to crack short, weak, and commonly used passwords. Additionally, SAE corrects a weakness exploited by cybercriminals who could perform key reinstallation attacks (KRACKs) when in close proximity to a Wi-Fi user. This type of attack could decrypt data and expose passwords, credit card information, photos, chats, emails, and more.  
+
+**WPA3-Enterprise**  
+WPA3-Enterprise is intended for business networks with multiple users. This protocol addresses the WPA2-Enterprise weaknesses that cybercriminals have been able to exploit. In addition to the WPA3-Personal SAE improvements, the WPA3-Enterprise security improvements and options include: 
+  - **Galois/Counter Mode Protocol (GCMP-256):** 
+    - The Advanced Encryption Standard (AES) with GCMP-256-bit encryption replaces the WPA2 128-bit AES-Counter Mode Protocol (CCMP) Cipher Block Chaining Message Authentication Code (CBC-MAC). GCMP  for data integrity. The GCMP-256-bit encryption strength takes significantly more computing power for cybercriminals to crack than 128-bit encryption. The average person would not have access to that level of computing power. GCMP-256-bit encryption provides a stronger security protocol and makes it harder for cybercriminals to perform Meddler-in-the-Middle attacks. 
+  - **Opportunistic Wireless Encryption (OWE):** 
+    - OWE improves upon the WPA2 wireless encryption standard of 802.1x Open Authentication and Extensible Authentication Protocol (EAP). In WPA2, EAP required additional support to help it encrypt and authenticate login credentials. In the WPA3 protocol, OWE replaces EAP with a solution that encrypts and authenticates all wireless traffic. It also replaces Wi-Fi passwords by assigning a unique key to each device that has permission to access the network. This technology repairs a weakness Wi-Fi users experience in open networks, which are often found in restaurants, coffee shops, hotels, airports, malls, and more. 
+  - **Wi-Fi Device Provisioning Protocol (DPP):** 
+    - DPP improves upon the WPA2 Wi-Fi Protected Setup (WPS) encryption technology between wireless devices and routers. WPA3’s DPP uses QR codes or NFC tags to grant passwordless Wi-Fi access to wireless devices.
+  - **384-bit Hashed Message Authentication Mode (HMAC) with Secure Hash Algorithm (SHA):** 
+    - HMAC creates hash code from a secret key. This hash code is sent with each message passed between a Wi-Fi access point and a user’s device. The hash code from the origin of the message is compared to the hash code from the receiver of the message to determine if the hash codes match. A discrepancy between the two hashes would indicate that the message was compromised or corrupted during transmission.   
+  - **Elliptic Curve Diffie-Hellman Exchange (ECDHE) and Elliptic Curve Digital Signature Algorithm (ECDSA):** 
+    - In WPA3, key management and authentication use the ECDHE protocol and ECDSA encryption for faster performance. The protocol is supported by most browsers. This key management technology replaces the WPA2 4-way handshake. 
+
+## Cellular Networking (Mobile Networking)  
+Just like Wi-Fi, cellular networking operates over radio waves and there are specific frequency bands specifically reserved for cellular transmissions. One of the biggest differences is that these frequencies can travel over longer distances more easily, usually over many kilometers or miles. Cellular networks are built around the concept of cells. Each cell is assigned a specific frequency band for use. Neighboring cells are set up to use bands that don't overlap. 
+  - Cell towers can be thought like access points, just with a much larger range. 
+
+## Mobile Device Networks  
+
+Keep in mind that wireless networking works by sending a radio signal between two antennas. What? You don't see an antenna? Well surprise your device has one, it might be printed on a circuit board or it might have a wire or ribbon that runs through your device. The radio signal will get weaker the farther it has to travel, especially if it passes through or reflects off of things between the two antennas. Mobile devices can go with you to places where there's too much distance or interference for the wireless signal to be reliable. 
+
+## Wireless Network Protocols for IoT  
+
+IoT devices can use both wired and wireless methods to connect to the Internet. For wireless connections, there are multiple network protocols that manufacturers configure IoT devices to use. Some of these network protocols support global internet connectivity, while others are intended for short-distance Personal Area Networks (PANs). Network protocols connect at the OSI physical layer. 
+
+Most IoT devices can use at least one of the following network protocols: 
+
+  - **Wireless-Fidelity (Wi-Fi):** 
+    - Wi-Fi is the more familiar brand name for the IEEE 802.11 standard for wireless networks. Wi-Fi is the most common wireless protocol across the world, with billions of devices capable of using Wi-Fi, including many IoT devices. Wi-Fi is a great option when needing to integrate IoT devices into an existing IP network that is connected to the internet. Wi-Fi 6 can support up to 500 Mbps data transfer speeds, for fast performance with large amounts of data. IoT networks often include a hub or a control system that uses Wi-Fi to facilitate wireless networking. 
+    - As you have learned previously, Wi-Fi networks communicate on radio frequencies 2.4 GHz and 5 GHz. The 2.4 GHz frequency extends to 150 feet (45 meters) indoors and 300 feet (92 meters) outdoors. However, the 2.4 GHz frequency can experience congestion due to a limited number of channels. Plus, 2.4 GHz is more likely to experience interference from other nearby devices that use the same frequency, like microwaves. The 5 GHz frequency provides a stronger signal than 2.4 GHz and has more channels to handle more traffic. The 5 GHz drawback is that its range is limited to 50 feet (12 meters) indoors and 100 feet (30.6 meters) outdoors. 
+  - **IEEE 802.15.4:** 
+    - An inexpensive, low-power wireless access technology intended for IoT devices that operate on battery power. IEEE 802.15.4 uses the 2.4 GHz or lower radio band frequencies. IEEE 802.15.4 is normally used for low-rate wireless personal area networks (LR-WPANs) and uses a 128-bit encryption. Examples of IoT technologies that use IEEE 802.15.4 network connections include:
+      - **ZigBee:** 
+        - An LR-WPAN intended for smart home use. However, ZigBee has also been adopted globally for commercial IoT products. ZigBee includes a universal language that facilitates the interoperability of smart objects through a self-healing mesh network. ZigBee LR-WPAN networks can be accessed through Wi-Fi or Bluetooth. 
+  - **Thread:** 
+    - A low-latency wireless mesh networking protocol based on IPv6 addressing and existing open standards and technologies. These characteristics make thread networks compatible with a broad spectrum of IoT ecosystems. Thread devices do not use proprietary gateways or translators, making them inexpensive and easier to implement and maintain than other wireless technologies. Thread is used by the Google Nest Hub Max.
+  - **Z-Wave:** 
+    - An interoperable, wireless mesh protocol (described below) that is based on low powered radio frequency (RF) communications. The Z-Wave protocol uses an RF signal on the 908.2MHz frequency band and extends 330 feet. Z-Wave allows users to control and monitor IoT smart devices. Z-Wave is inexpensive, reliable, and simple to use. The Z-wave protocol supports a closed network for security purposes. Over 3300 types and models of home and business IoT devices are certified to use Z-Wave technology, with more than 100 million devices in use worldwide.   
+  - **Wireless mesh network (WMN):** 
+    - Mesh networks are used by many popular wireless IoT network protocols, like Zigbee and Z-Wave, for device communication. Wireless mesh networks use less power than other wireless connectivity options. Wireless mesh is a decentralized network of connected wireless access points (WAP), also called nodes. Each WAP node forwards data to the next node in the network until the data reaches its destination. This network design is “self-healing,” meaning the network can recover on its own when a node fails. The other nodes will reroute data to exclude the failed node. Wireless mesh is a good option for high reliability and low power consumption, which is better for battery powered IoT devices. Wireless mesh networks can be configured to be full or partial mesh:
+      - **Full mesh network:** Every node can communicate with all of the other nodes in the network. 
+      - **Partial mesh network:** Nodes can only communicate with nearby nodes.
+  - **Bluetooth:** 
+    - Bluetooth is a widely used wireless network that operates at a 2.45 GHz frequency band and facilitates up to 3 Mbps connections among computing and IoT devices. Bluetooth has a range of up to 100 feet (30.6 meters) and can accommodate multiple paired connections. It is a good choice for creating a short distance wireless connection between Bluetooth enabled devices. Bluetooth is often used by computing devices to manage, configure, control, and/or collect small amounts of data from one or more close range IoT devices. For example, Bluetooth may be used to control smart home lighting or thermostat IoT devices from a smartphone. 
+  - **Near-Field Communication (NFC):** 
+    - NFC is a short-range, low data, wireless communication protocol that operates on the 13.56 MHz radio frequency. NFC technology requires a physical chip (or tag) to be embedded in the IoT device. NFC chips can be found in credit and debit cards, ID badges, passports, wallet apps on smartphones (like Google Pay), and more. A contactless NFC scanner, like a Point-of-Sale (PoS) device, is used to read the chip. This scanner communication connection often requires the IoT device to be within 2 inches (6 cm) of the scanner, but some NFC chips have an 8 inch (20 cm) range. This short-distance range helps to limit wireless network security threats. However, criminals can carry a portable NFC scanner into a crowded area to pick up NFC chip data from items like credit cards stored inside purses and wallets. To protect against this type of data theft, the cards should be placed inside special NFC/RFID sleeves that make the chips unreadable until they are removed from the sleeves. NFC technology may also be used in the pairing process for Bluetooth connections. 
+  - **Long Range Wide Area Network (LoRaWan):** 
+    - LoRaWan is an open source networking protocol designed to connect battery powered, wireless IoT devices to the Internet for widely dispersed networks.
+
