@@ -498,11 +498,15 @@ Most IoT devices can use at least one of the following network protocols:
   - **Cable modem:** 
     - A device that sits at the edge of a consumer's network and
 connects it to the cable modem termination system
-  - **Cable modem termination system: Connects lots of different cable connections
+  - **Cable modem termination system:** 
+    - Connects lots of different cable connections
 to an ISP's core network
-  - **Channels: Individual, smaller sections of the overall frequency band used by a wireless network
-  - **Collision domain: A network segment where only one device can communicate at a time
-  - **Data payload section: Has all of the data of the protocols further up the stack of a frame
+  - **Channels:** 
+    - Individual, smaller sections of the overall frequency band used by a wireless network
+  - **Collision domain:** 
+    - A network segment where only one device can communicate at a time
+  - **Data payload section:** 
+    - Has all of the data of the protocols further up the stack of a frame
   - **Dial-up:** 
     - Uses POTS for data transfer, and gets its name because the connection is established by actually dialing a phone number
   - **DSL:** 
@@ -547,7 +551,8 @@ understand to those that are more traditional twisted pair copper networks can u
     - Establishes a VPN tunnel between two sites but VPN tunneling logic is handled by network devices at either side, so that users don't all have to establish their own connections
   - **Receiving address:** 
     - The MAC address of the access point that should receive the frame
-  - **Symmetric Digital Subscriber Line (SDSL): A device that establishes data connections across phone lines and has upload and download speeds that are the same
+  - **Symmetric Digital Subscriber Line (SDSL):** 
+    - A device that establishes data connections across phone lines and has upload and download speeds that are the same
   - **Sequence control field:** 
     - A field that is 16 bits long and mainly contains a sequence number used to keep track of ordering the frames
   - **Short-range wireless network:** 
