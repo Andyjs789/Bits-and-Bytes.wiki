@@ -248,6 +248,13 @@ The only way IPv6 will ever take hold is to develop a way for IPv6 and IPv4 traf
 This gives us ways for IPv4 traffic to travel over an IPv6 network. But more importantly is for IPv6 traffic to have a way to travel over IPv4 networks. This is done through IPv6 tunnels. 
     - **IPv6 Tunnels** 
       - There are tunnel servers on both ends of a connection and they take the IPv6 traffic and encapsulate it within traditional IPv4 datagram. 
+        - 3 Types of Tunnels 
+          - **6in4/Manual Protocol**
+            - Encapsulates IPv6 packets immediately inside an IPv4 packet, without using additional headers to configure the setup of the tunnel endpoints. Setup is configured manually instead. This makes performance predictable and easy to debug. Unfortunately, this protocol often will not function if the host uses network address translation (NAT) technology to map its IPv4 address. This makes the 6in4/manual protocol difficult to deploy.
+          - **Tunnel Setup Protocol (TSP)** 
+            - Specifies rules for negotiating the setup parameters between tunnel endpoints. This allows for a variety of tunnel encapsulation methods and wider deployment than is possible with the 6in4/manual protocol.
+          - **Anything in Anything (AYIYA)** 
+            - This was developed for tunnel brokers. Protocol defines a method for encapsulating any protocol in any other protocol. This protocol specifies the encapsulation, identification, checksum, security, and management operations that can be used once the tunnel is established. A key advantage of AYIYA is that it can provide a stable tunnel through an IPv4 NAT. It allows users behind a NAT or a dynamic address to maintain connectivity even when roaming between networks.
       - **IPv6 Tunnel Broker**
         - Companies that provide IPv6 tunneling endpoints for you so that you don't have to introduce additional equipment to your network. 
 
