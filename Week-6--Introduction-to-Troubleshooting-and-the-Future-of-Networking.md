@@ -70,7 +70,7 @@ There are many ways to test connectivity between machines at the network layer, 
       - **nslookup** 
         - Lets users enter a host name and find out the corresponding IP address or domain name system (DNS) record. 
         - You execute the nslookup command with the host name following it, and the output displays what server was used to perform the request and the resolution result. 
-          ->EX: You enter nslookup twitter.com and the *A record* would be returned. 
+          >-EX: You enter nslookup twitter.com and the *A record* would be returned. 
         - Interactive mode:
           - Start with nslookup and an angle will show up for your prompt. 
           - You can also perform some extra configuration to help with more in-depth troubleshooting. While in interactive mode, if you type *server*, then an address, all the following name resolution queries will be attempted to be made using that server instead of the default name server. You can also enter set type equals followed by a resource record type. 
@@ -124,3 +124,9 @@ The original way that numbered network addresses were correlated with words was 
         - For IPv4, the IP address 127.0. 0.1 is called a loopback address. Packets sent to this address never reach the network but are looped through the network interface card only. This can be used for diagnostic purposes to verify that the internal path through the TCP/IP protocols is working. For IPv6 the ::1 is the loopback address. 
 
 Host files are a popular way for computer viruses to disrupt and redirect users' traffic. It's not a great idea to use host files today, but they do have some useful troubleshooting purposes that can be helpful in IT support. Host files are examined before a DNS resolution attempt occurs on just about every major operating system. This lets you force an individual computer to think a certain domain name always points at a specific IP. 
+
+## The Cloud  
+### What is the Cloud?  
+
+The definition for the cloud can seem murky, but essentially, it's a term used to describe a global network of servers, each with a unique function. The cloud is not a physical entity, but instead is a vast network of remote servers around the globe which are hooked together and meant to operate as a single ecosystem. 
+
