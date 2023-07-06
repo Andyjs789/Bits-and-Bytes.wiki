@@ -263,8 +263,11 @@ This gives us ways for IPv4 traffic to travel over an IPv6 network. But more imp
 ## MODULE 6 GLOSSARY 
 
   - **Cloud computing:** The concept and technological approach of accessing data, using applications, storing files, etc. from anywhere in the world as long as you have an internet connection
+
   - **Error detection:** The ability for a protocol or program to determine that something went wrong
+
   - **Error recovery:** The ability for a protocol or program to attempt to fix an error
+
   - **Flow label field:** 20-bit field that's used in conjunction with the traffic class field for routers to make decisions about the quality of service level for a specific datagram
   - **Hop limit field:** An 8-bit field that's identical in purpose to the TTL field in an IPv4 header
 
