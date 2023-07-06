@@ -250,3 +250,6 @@ This gives us ways for IPv4 traffic to travel over an IPv6 network. But more imp
       - There are tunnel servers on both ends of a connection and they take the IPv6 traffic and encapsulate it within traditional IPv4 datagram. 
       - **IPv6 Tunnel Broker**
         - Companies that provide IPv6 tunneling endpoints for you so that you don't have to introduce additional equipment to your network. 
+
+![image](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/d8ca208d-f6d5-47fd-8b14-68d2b01095a6)
+
