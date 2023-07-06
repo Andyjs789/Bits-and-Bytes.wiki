@@ -130,3 +130,15 @@ Host files are a popular way for computer viruses to disrupt and redirect users'
 
 The definition for the cloud can seem murky, but essentially, it's a term used to describe a global network of servers, each with a unique function. The cloud is not a physical entity, but instead is a vast network of remote servers around the globe which are hooked together and meant to operate as a single ecosystem. 
 
+  - **Cloud Computing**  
+    - A technological approach where computing resources are provisioned in a shareable way so that lots of users get what they need, when they need it. 
+    - **Hardware Virtualization**  
+      - The method used to create virtual versions of physical desktops and operating systems. It uses a virtual machine manager (VMM) called a hypervisor to provide abstracted hardware to multiple guest operating systems, which can then share the physical hardware resources more efficiently. 
+        - **Hypervisor** 
+          - A piece of software that runs and manages virtual machines, while also offering these guests a virtual operating platform that's indistinguishable from actual hardware. 
+      - **Virtualization** 
+        - A single physical machine, called a host, could run many individual virtual instances, called guests. 
+    >- Cloud Example: 
+![gtfagds](https://github.com/Andyjs789/Bits-and-Bytes/assets/123623728/3a595f9c-de5f-4088-9840-4b772ae7795e)
+      >- Let's say you have the need for four servers. First, you need an email server. You've carefully analyzed things and expect this machine will need eight gigs of RAM to function properly. Next, you need a name server. The name server barely needs any resources since it doesn't have to perform anything really computational. But you can't run it on the same physical machine as your email server, since your e-mail server needs to run on Windows and your name server needs to run on Linux. Now, the smallest server configuration your hardware vendor sells is a machine with eight gigabites of RAM. You have to buy another one with those specifications. Finally, you have a financial database. This database is normally pretty quiet and doesn't need too many resources during normal operations. But for your end of month billing processes to complete in a timely manner, you determine the machine would need 32 gigabites of RAM. It has to run on a special version of Linux designed just for the database. The name server can't also run on this machine. You order a server with that much RAM and then a second with the same specifications to act as a backup. In order to run your business this way, you have to purchase four machines with a grand total of 80 gigabites of RAM. That seems pretty outrageous since it's likely that only 40 gigabites of this total RAM will ever be used at one time. Most of the month, you're using much less.  
+  - Instead lets imagine a huge collection of interconnected servers that can host virtualized servers. 
