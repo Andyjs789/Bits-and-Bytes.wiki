@@ -113,7 +113,7 @@ The physical layer consists of devices and means of transmitting bits across com
 - **Half Duplex**  
   - Even though communication is possible in each direction, only one device can be communicating at a time.  
 - **Simplex Communication**  
-  - The concept that information can flow unidirectionally.  
+  - A one-way communication system where information is transmitted from one device to another, but the receiving device cannot send information back to the transmitting device. In other words, simplex communication is a unidirectional form of communication, where the communication is one-way only.  
 
 ### UTP, STP, and FTP Ethernet Cables  
 **Unshielded twisted pair (UTP)**  
